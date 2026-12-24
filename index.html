@@ -26,11 +26,7 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -40,602 +36,96 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Header */
-    header {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: var(--shadow);
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 16px;
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .brand h1 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .consumption-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .consumption-box input[type="number"] {
-      width: 92px;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-align: right;
-    }
-
-    .toggle-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .toggle-pill:hover {
-      border-color: var(--primary);
-    }
-
-    .toggle-pill input {
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .toggle-pill.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Cards & Filters */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .filters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-
-    .filter-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-    }
-
-    input[type="text"]:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-
-    .plz-chips, .region-buttons, .profile-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .plz-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-reset {
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-reset:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .chip-btn {
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover, .chip-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-region {
-      flex: 1 1 auto;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-region:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-region.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .grid-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: #f0fdfa;
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .hint-text {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    /* Benchmark Banner */
-    .benchmark-banner {
-      background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%);
-      border: 1px solid var(--primary-border);
-      border-left: 5px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .benchmark-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-    }
-
-    .benchmark-name {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .benchmark-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 6px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .benchmark-metrics strong {
-      color: var(--text);
-    }
-
-    .btn-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-decoration: none;
-      background: var(--primary);
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    .btn-link:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-link-outline {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-
-    .btn-link-outline:hover {
-      background: var(--primary-soft);
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid var(--border-light);
-      padding-bottom: 8px;
-    }
-
-    .tab-btn {
-      padding: 10px 16px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .tab-btn:hover {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .tab-count {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.78rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    .tab-btn:not(.active) .tab-count {
-      background: var(--border-light);
-      color: var(--text);
-    }
-
-    /* Notice Boxes */
-    .notice-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-left: 5px solid var(--warn-border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      color: var(--warn-text);
-      font-size: 0.92rem;
-    }
-
-    .notice-box strong {
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    /* Grid & Cards */
-    .tariff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 16px;
-    }
-
-    .tariff-card {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .tariff-card.floater-card {
-      border-top: 4px solid var(--warn-border);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .provider-name {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .tariff-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-top: 2px;
-    }
-
-    .rank-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid var(--primary-border);
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #edf2f7;
-      color: #2d3748;
-      border: 1px solid var(--border-light);
-    }
-
-    .badge-primary {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary-border);
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-color: #fcd34d;
-    }
-
-    .price-block {
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .annual-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-    }
-
-    .annual-label {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .annual-value {
-      font-size: 1.32rem;
-      font-weight: 800;
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .detail-row strong {
-      color: var(--text);
-    }
-
-    .diff-neg {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .diff-pos {
-      color: #b91c1c;
-      font-weight: 800;
-    }
-
-    .card-note {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .region-tag {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* Combo Box */
-    .combo-box {
-      background: #f0fdfa;
-      border: 1px solid var(--primary-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .combo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      align-items: end;
-      margin-top: 12px;
-    }
-
-    .combo-summary {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--primary-border);
-      font-size: 0.92rem;
-    }
-
-    /* Expert Panel */
-    .expert-panel {
-      margin-top: 20px;
-    }
-
-    .expert-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .svg-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: var(--bg);
-      border: 1px solid var(--border-light);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .excluded-box {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .excluded-box h3 {
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 16px; }
+
+    header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
+    .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
+    .brand p { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .consumption-box { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; font-size: 0.88rem; font-weight: 600; }
+    .consumption-box input[type="number"] { width: 92px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); font-size: 0.92rem; font-weight: 700; text-align: right; }
+
+    .toggle-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; font-size: 0.88rem; font-weight: 600; color: var(--text); cursor: pointer; user-select: none; transition: all 0.15s ease; }
+    .toggle-pill:hover { border-color: var(--primary); }
+    .toggle-pill input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+    .toggle-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 18px; }
+    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+    .filter-group label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px; }
+    input[type="text"], select { width: 100%; padding: 10px 12px; font-size: 0.95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); outline: none; }
+    input[type="text"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+
+    .profile-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .plz-input-row { display: flex; gap: 8px; align-items: center; }
+    .btn-reset { padding: 10px 12px; font-size: 0.86rem; font-weight: 700; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); cursor: pointer; white-space: nowrap; }
+    .btn-reset:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chip-btn { padding: 6px 11px; font-size: 0.82rem; font-weight: 700; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; transition: all 0.15s ease; }
+    .chip-btn:hover, .chip-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .region-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .btn-region { flex: 1 1 auto; padding: 9px 12px; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s ease; }
+    .btn-region:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-region.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .grid-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid var(--primary-border); color: var(--primary); font-size: 0.82rem; font-weight: 700; }
+    .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
+
+    .btn-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; text-decoration: none; background: var(--primary); color: #ffffff; white-space: nowrap; }
+    .btn-link:hover { background: var(--primary-hover); }
+    .btn-link-outline { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+    .btn-link-outline:hover { background: var(--primary-soft); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border-light); padding-bottom: 8px; }
+    .tab-btn { padding: 10px 16px; font-size: 0.94rem; font-weight: 700; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #ffffff; }
+    .tab-count { display: inline-block; margin-left: 6px; font-size: 0.78rem; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); }
+    .tab-btn:not(.active) .tab-count { background: var(--border-light); color: var(--text); }
+
+    .notice-box { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 5px solid var(--warn-border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; color: var(--warn-text); font-size: 0.92rem; }
+    .notice-box strong { display: block; margin-bottom: 3px; }
+
+    .tariff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .tariff-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .tariff-card.floater-card { border-top: 4px solid var(--warn-border); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .provider-name { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tariff-title { font-size: 1.12rem; font-weight: 800; margin-top: 2px; }
+    .rank-badge { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); font-size: 0.78rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #edf2f7; color: #2d3748; border: 1px solid var(--border-light); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fcd34d; }
+
+    .price-block { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+    .annual-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 8px; }
+    .annual-label { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
+    .annual-value { font-size: 1.32rem; font-weight: 800; }
+    .detail-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+    .detail-row strong { color: var(--text); }
+    .diff-neg { color: var(--primary); font-weight: 800; }
+    .diff-pos { color: #b91c1c; font-weight: 800; }
+    .card-note { font-size: 0.84rem; color: var(--text-muted); }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .region-tag { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+
+    .combo-box { background: #f0fdfa; border: 1px solid var(--primary-border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+    .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; margin-top: 12px; }
+    .combo-summary { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--primary-border); font-size: 0.92rem; }
+
+    .expert-panel { margin-top: 20px; }
+    .expert-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .svg-wrap { width: 100%; overflow-x: auto; background: var(--bg); border: 1px solid var(--border-light); border-radius: 10px; padding: 10px; }
+
+    .excluded-box { margin-top: 20px; background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 14px 16px; font-size: 0.88rem; color: var(--text-muted); }
+    .excluded-box h3 { font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+    .hidden { display: none !important; }
+    footer { text-align: center; padding: 24px 16px; font-size: 0.82rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -653,7 +143,7 @@
         </label>
         <label class="toggle-pill" id="discountPill">
           <input type="checkbox" id="discountToggle" />
-          <span>1.-Jahr-Rabatt</span>
+          <span>1.-Jahr-Rabatt / Gebühren</span>
         </label>
         <label class="toggle-pill" id="expertPill">
           <input type="checkbox" id="expertToggle" />
@@ -664,19 +154,12 @@
   </header>
 
   <main class="container">
-    <!-- Filter & PLZ -->
     <section class="card" aria-label="Filter und PLZ-Suche">
       <div class="filters-grid">
         <div class="filter-group">
           <label for="plzInput">PLZ-Suche &amp; Netzgebiet</label>
           <div class="plz-input-row">
-            <input
-              type="text"
-              id="plzInput"
-              inputmode="numeric"
-              maxlength="4"
-              placeholder="PLZ frei eingeben (z. B. 8054, 8051)"
-            />
+            <input type="text" id="plzInput" inputmode="numeric" maxlength="4" placeholder="PLZ frei eingeben (z. B. 8054, 8051)" />
             <button type="button" class="btn-reset" id="plzResetBtn">Zurücksetzen</button>
           </div>
           <div class="grid-badge" id="gridBadge">Netzbetreiber: Österreichweit (alle Netze)</div>
@@ -701,7 +184,6 @@
       </div>
     </section>
 
-    <!-- Tabs -->
     <nav class="tabs" role="tablist" aria-label="Tarifkategorien">
       <button type="button" class="tab-btn active" id="tabFixBtn" role="tab" aria-selected="true">
         Fix &amp; Preisgarantie <span class="tab-count" id="fixCount">0</span>
@@ -714,11 +196,9 @@
       </button>
     </nav>
 
-    <!-- Tab 1: Fix & Preisgarantie -->
     <section id="panelFix" role="tabpanel">
       <div class="tariff-grid" id="fixGrid"></div>
 
-      <!-- Experten-Modus: 12-Monats-Saisonalitäts-SVG -->
       <div class="card expert-panel hidden" id="expertPanel">
         <div class="expert-header">
           <div>
@@ -738,16 +218,15 @@
         <h3>Ausgeschlossene / ohne fixen Online-Preis</h3>
         <p>
           <strong>E-Werk Kindberg (MeinStrom)</strong>: Preisblatt nur als PDF beim Anbieter.
-          <strong>Rückgewinnungs- / Werbebriefe ohne Cent-Angabe</strong> (z. B. pauschale „Zurückkommen“-Mailings) werden nicht bewertet – maßgeblich ist der Dauerpreis nach dem 1. Jahr.
+          <strong>Rückgewinnungs- / Werbebriefe ohne Cent-Angabe</strong> werden nicht bewertet – maßgeblich sind transparente Konditionen inkl. allfälliger Einmalgebühren.
         </p>
       </div>
     </section>
 
-    <!-- Tab 2: Energiegemeinschaften -->
     <section id="panelEeg" class="hidden" role="tabpanel">
       <div class="notice-box">
         <strong>Teildeckung &amp; Reststrom kombinieren</strong>
-        Energiegemeinschaften (EEG/BEG/smartCOMMUNITY) ersetzen keinen Hauptlieferanten. Der Reststrom sowie Netzentgelte laufen weiter über deinen gewählten Fixtarif.
+        Energiegemeinschaften (EEG/BEG/smartCOMMUNITY) ersetzen keinen Hauptlieferanten. Der Reststrom sowie Netzentgelte laufen weiter über deinen gewählten Fixtarif. Bei BEG Steiermark PLUS fällt laut Konditionen eine einmalige Einschreibgebühr von 30,00 € an.
       </div>
 
       <div class="combo-box">
@@ -775,7 +254,6 @@
       <div class="tariff-grid" id="eegGrid"></div>
     </section>
 
-    <!-- Tab 3: Floater & Spot -->
     <section id="panelFloater" class="hidden" role="tabpanel">
       <div class="notice-box">
         <strong>Separater Bereich: Floater &amp; Spot sind nicht 1:1 mit Fixtarifen vergleichbar</strong>
@@ -800,146 +278,16 @@
         const MONTHS = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 
         const FIX_TARIFFS = [
-          {
-            id: 'ewg_franz',
-            provider: 'E-Werk Gösting (EWG)',
-            tariff: 'Franz Regional 2.5',
-            energyCt: 15.48,
-            discountCtYear1: 15.48,
-            baseFeeMonth: 5.80,
-            region: 'Graz',
-            grids: ['8051'],
-            badges: ['Regionales E-Werk', 'Netz 8051'],
-            note: 'Nur im Netzgebiet E-Werk Gösting (8051) – nicht für 8054 Stromnetz Graz.',
-            url: 'https://www.ewg.at',
-            pdfOnly: false
-          },
-          {
-            id: 'aae_umweltzeichen',
-            provider: 'AAE Naturstrom',
-            tariff: 'Umweltzeichen Fix',
-            energyCt: 12.96,
-            discountCtYear1: 12.96,
-            baseFeeMonth: 5.40,
-            region: 'Steiermark-weit',
-            grids: ['ALL'],
-            badges: ['ab-Preis', '12 Mon. Garantie'],
-            note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.',
-            url: 'https://www.aae.at',
-            pdfOnly: false
-          },
-          {
-            id: 'energie_graz_klassik',
-            provider: 'Energie Graz',
-            tariff: 'Graz Strom Privat Klassik',
-            energyCt: 15.78,
-            discountCtYear1: 15.78,
-            baseFeeMonth: 6.78,
-            region: 'Graz',
-            grids: ['8054'],
-            badges: ['Stadtwerk Graz', 'Netz 8054'],
-            note: 'Klassischer Fixtarif im Netzgebiet Stromnetz Graz.',
-            url: 'https://www.energie-graz.at',
-            pdfOnly: false
-          },
-          {
-            id: 'kelag_klassik',
-            provider: 'Kelag',
-            tariff: 'Strom KLASSIK',
-            energyCt: 15.00,
-            discountCtYear1: 15.00,
-            baseFeeMonth: 5.40,
-            region: 'Alle',
-            grids: ['ALL', '9020'],
-            badges: ['12 Mon. Garantie'],
-            note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.',
-            url: 'https://www.kelag.at',
-            pdfOnly: false
-          },
-          {
-            id: 'wels_fix26',
-            provider: 'Wels Strom',
-            tariff: 'Ökostrom Fix 26',
-            energyCt: 15.96,
-            discountCtYear1: 15.96,
-            baseFeeMonth: 4.96,
-            region: 'Alle',
-            grids: ['ALL', '4600'],
-            badges: ['Niedriger Grundpreis'],
-            note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.',
-            url: 'https://www.eww.at/privat/strom/strompreise',
-            pdfOnly: false
-          },
-          {
-            id: 'estmk_fix',
-            provider: 'Energie Steiermark',
-            tariff: 'SteirerStrom Fix',
-            energyCt: 17.88,
-            discountCtYear1: 14.34,
-            baseFeeMonth: 6.24,
-            region: 'Steiermark-weit',
-            grids: ['ALL'],
-            badges: ['Landesversorger', '1. Jahr -3,54 ct'],
-            note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.',
-            url: 'https://www.e-steiermark.com/privat/produkte/strom',
-            pdfOnly: false
-          },
-          {
-            id: 'verbund_vstrom',
-            provider: 'Verbund',
-            tariff: 'V-Strom ÖSTERREICH',
-            energyCt: 19.20,
-            discountCtYear1: 15.60,
-            baseFeeMonth: 5.99,
-            region: 'Alle',
-            grids: ['ALL'],
-            badges: ['Großversorger', '1. Jahr -3,60 ct'],
-            note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.',
-            url: 'https://www.verbund.at/strom',
-            pdfOnly: false
-          },
-          {
-            id: 'energie_ag_bench',
-            provider: 'Energie AG OÖ',
-            tariff: 'Feel Good Smart One (Basis)',
-            energyCt: 18.60,
-            discountCtYear1: 18.60,
-            baseFeeMonth: 6.30,
-            region: 'Alle',
-            grids: ['ALL'],
-            badges: ['Zeitfenster-Tarif'],
-            note: 'Tarif mit Zeitfenstern (SommerSonne / WinterMond).',
-            url: 'https://www.energieag.at',
-            pdfOnly: false
-          },
-          {
-            id: 'myelectric_relax',
-            provider: 'MyElectric',
-            tariff: 'Strom Privat Relax',
-            energyCt: 21.48,
-            discountCtYear1: 21.48 * ((365 - 110) / 365),
-            baseFeeMonth: 7.20,
-            region: 'Alle',
-            grids: ['ALL'],
-            badges: ['110 Gratis-Tage (1. J.)'],
-            note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.',
-            url: 'https://myelectric.at/de-at/strom/strom',
-            pdfOnly: false
-          },
-          {
-            id: 'ewerk_kindberg',
-            provider: 'E-Werk Kindberg',
-            tariff: 'MeinStrom',
-            energyCt: null,
-            discountCtYear1: null,
-            baseFeeMonth: null,
-            region: 'Steiermark-weit',
-            grids: ['8650'],
-            badges: ['Preisblatt PDF', 'Netz 8650'],
-            note: 'Regionales E-Werk im Mürztal – Werte lt. PDF beim Anbieter.',
-            url: 'https://ewerk-kindberg.at/strom/strom-downloads/',
-            pdfOnly: true
-          }
+          { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, region: 'Graz', grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051) – nicht für 8054 Stromnetz Graz.', url: 'https://www.ewg.at', pdfOnly: false },
+          { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark-weit', grids: ['ALL'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false },
+          { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Privat Klassik', energyCt: 15.78, discountCtYear1: 15.78, baseFeeMonth: 6.78, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054'], note: 'Klassischer Fixtarif im Netzgebiet Stromnetz Graz.', url: 'https://www.energie-graz.at', pdfOnly: false },
+          { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL', '9020'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false },
+          { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL', '4600'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false },
+          { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark-weit', grids: ['ALL'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false },
+          { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ['ALL'], badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false },
+          { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false },
+          { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false },
+          { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom', energyCt: null, discountCtYear1: null, baseFeeMonth: null, region: 'Steiermark-weit', grids: ['8650'], badges: ['Preisblatt PDF', 'Netz 8650'], note: 'Regionales E-Werk im Mürztal – Werte lt. PDF beim Anbieter.', url: 'https://ewerk-kindberg.at/strom/strom-downloads/', pdfOnly: true }
         ];
 
         const EEG_ITEMS = [
@@ -947,12 +295,14 @@
             id: 'beg_stmk_plus',
             provider: 'BEG Steiermark PLUS',
             tariff: 'Bürgerenergiegemeinschaft & R-EEGs',
-            energyCt: 11.40,
+            energyCt: 9.00,
+            serviceCt: 1.20,
+            entryFeeYear1: 30.00,
             baseFeeMonth: 0.00,
             region: 'Steiermark-weit',
             grids: ['ALL', '8054', '8051', '8650'],
-            badges: ['Teildeckung', 'Umspannwerk prüfen'],
-            note: 'Regionale Unter-EEGs in der Steiermark; Topologie-Eignung prüfen.',
+            badges: ['Teildeckung', '30 € einmalig', '1,20 ct Service'],
+            note: '9,00 ct/kWh Richtwert, 1,20 ct/kWh Servicekomponente, 30,00 € einmalige Einschreibgebühr (Jahr 1).',
             url: 'https://www.beg-steiermark.at'
           },
           {
@@ -960,6 +310,8 @@
             provider: 'Energie Steiermark',
             tariff: 'smartCOMMUNITY',
             energyCt: 9.26,
+            serviceCt: 0.00,
+            entryFeeYear1: 0.00,
             baseFeeMonth: 2.50,
             region: 'Steiermark-weit',
             grids: ['ALL', '8054', '8051', '8650'],
@@ -972,6 +324,8 @@
             provider: 'AAE Naturstrom',
             tariff: 'Energiegemeinschaft',
             energyCt: 14.28,
+            serviceCt: 0.00,
+            entryFeeYear1: 0.00,
             baseFeeMonth: 8.88,
             region: 'Steiermark-weit',
             grids: ['ALL', '8054', '8051'],
@@ -982,42 +336,10 @@
         ];
 
         const FLOATER_ITEMS = [
-          {
-            id: 'egraz_flex',
-            provider: 'Energie Graz',
-            tariff: 'Graz Strom Privat Flex',
-            priceText: 'Variabler Floater',
-            baseFeeText: 'lt. Preisblatt',
-            note: 'Kein Fixpreis; reagiert auf Marktbewegungen.',
-            url: 'https://www.energie-graz.at'
-          },
-          {
-            id: 'estmk_floater',
-            provider: 'Energie Steiermark',
-            tariff: 'Floater',
-            priceText: 'Variabler Tarif',
-            baseFeeText: 'lt. Preisblatt',
-            note: 'Im Winter potenziell deutlich über Fixtarifen.',
-            url: 'https://www.e-steiermark.com/privat/produkte/strom'
-          },
-          {
-            id: 'aae_spot',
-            provider: 'AAE Naturstrom',
-            tariff: 'Spot viertelstündlich',
-            priceText: 'Ø 32,90 ct/kWh (Nov. 2026)',
-            baseFeeText: '5,76 €/Monat brutto',
-            note: 'Nur mit aktiver Laststeuerung (PV, Speicher, E-Auto) sinnvoll.',
-            url: 'https://www.aae.at'
-          },
-          {
-            id: 'aae_flex',
-            provider: 'AAE Naturstrom',
-            tariff: 'Monatlich flexibel',
-            priceText: '42,17 ct/kWh (Dez. 2026)',
-            baseFeeText: '4,80 €/Monat brutto',
-            note: 'Starke Winterspitzen möglich; nicht 1:1 mit Fixtarifen vergleichbar.',
-            url: 'https://www.aae.at'
-          }
+          { id: 'egraz_flex', provider: 'Energie Graz', tariff: 'Graz Strom Privat Flex', priceText: 'Variabler Floater', baseFeeText: 'lt. Preisblatt', note: 'Kein Fixpreis; reagiert auf Marktbewegungen.', url: 'https://www.energie-graz.at' },
+          { id: 'estmk_floater', provider: 'Energie Steiermark', tariff: 'Floater', priceText: 'Variabler Tarif', baseFeeText: 'lt. Preisblatt', note: 'Im Winter potenziell deutlich über Fixtarifen.', url: 'https://www.e-steiermark.com/privat/produkte/strom' },
+          { id: 'aae_spot', provider: 'AAE Naturstrom', tariff: 'Spot viertelstündlich', priceText: 'Ø 32,90 ct/kWh (Nov. 2026)', baseFeeText: '5,76 €/Monat brutto', note: 'Nur mit aktiver Laststeuerung (PV, Speicher, E-Auto) sinnvoll.', url: 'https://www.aae.at' },
+          { id: 'aae_flex', provider: 'AAE Naturstrom', tariff: 'Monatlich flexibel', priceText: '42,17 ct/kWh (Dez. 2026)', baseFeeText: '4,80 €/Monat brutto', note: 'Starke Winterspitzen möglich; nicht 1:1 mit Fixtarifen vergleichbar.', url: 'https://www.aae.at' }
         ];
 
         const state = {
@@ -1027,7 +349,7 @@
           includeDiscount: false,
           expertMode: false,
           profile: 'even',
-          activeTab: 'fix',
+          activeTab: 'eeg',
           eegShare: 30,
           comboFixId: 'energie_graz_klassik',
           comboEegId: 'beg_stmk_plus'
@@ -1070,38 +392,14 @@
         const comboEegSelect = document.getElementById('comboEegSelect');
         const comboSummary = document.getElementById('comboSummary');
 
-        function fmtEuro(v) {
-          return v.toFixed(2).replace('.', ',') + ' €';
-        }
-
-        function fmtDeltaEuro(v) {
-          const sign = v > 0 ? '+' : '';
-          return sign + v.toFixed(2).replace('.', ',') + ' €/Jahr';
-        }
-
-        function fmtCt(v) {
-          return v.toFixed(2).replace('.', ',') + ' ct/kWh';
-        }
+        function fmtEuro(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+        function fmtDeltaEuro(v) { return (v > 0 ? '+' : '') + v.toFixed(2).replace('.', ',') + ' €/Jahr'; }
+        function fmtCt(v) { return v.toFixed(2).replace('.', ',') + ' ct/kWh'; }
 
         function resolveGrid(plz) {
-          if (!plz || plz === 'ALL') {
-            return { code: 'ALL', label: 'Österreichweit (alle Netze)', note: '8054 = Stromnetz Graz (ohne E-Werk Gösting), 8051 = E-Werk Gösting.' };
-          }
-          if (plz === '8051') {
-            return { code: '8051', label: 'E-Werk Gösting (EWG)', note: '8051 (Graz-Gösting): E-Werk Gösting verfügbar.' };
-          }
-          if (plz === '8054') {
-            return { code: '8054', label: 'Stromnetz Graz (ohne E-Werk Gösting)', note: '8054 (Graz-Straßgang): E-Werk Gösting ist strikt ausgeschlossen.' };
-          }
-          if (plz === '8650') {
-            return { code: '8650', label: 'Netz Mürztal / Kindberg', note: '8650: E-Werk Kindberg im Netzgebiet.' };
-          }
-          if (plz === '4600') {
-            return { code: '4600', label: 'eww Wels / OÖ Netz', note: '4600: Wels Strom & überregionale Tarife.' };
-          }
-          if (plz === '9020') {
-            return { code: '9020', label: 'Kärnten Netz / Kelag', note: '9020: Kelag & überregionale Tarife.' };
-          }
+          if (!plz || plz === 'ALL') return { code: 'ALL', label: 'Österreichweit (alle Netze)', note: '8054 = Stromnetz Graz (ohne E-Werk Gösting), 8051 = E-Werk Gösting.' };
+          if (plz === '8051') return { code: '8051', label: 'E-Werk Gösting (EWG)', note: '8051 (Graz-Gösting): E-Werk Gösting verfügbar.' };
+          if (plz === '8054') return { code: '8054', label: 'Stromnetz Graz (ohne E-Werk Gösting)', note: '8054 (Graz-Straßgang): E-Werk Gösting ist strikt ausgeschlossen.' };
           return { code: 'ALL', label: 'Netzgebiet PLZ ' + plz, note: 'Überregionale Tarife werden angezeigt.' };
         }
 
@@ -1113,52 +411,30 @@
         function getFilteredFix() {
           const matches = FIX_TARIFFS.filter(function (t) {
             if (state.plz === '8054' && t.id === 'ewg_franz') return false;
-            if (state.plz !== 'ALL') {
-              const gridOk = t.grids.includes('ALL') || t.grids.includes(state.plz);
-              if (!gridOk) return false;
-            }
+            if (state.plz !== 'ALL' && !t.grids.includes('ALL') && !t.grids.includes(state.plz)) return false;
             if (state.region === 'Graz' && t.region !== 'Graz' && t.region !== 'Alle') return false;
-            if (state.region === 'Steiermark-weit' && t.region === 'Graz' && t.id === 'ewg_franz' && state.plz === '8054') return false;
             return true;
           });
           return matches.length > 0 ? matches : FIX_TARIFFS.filter(function (t) { return !(state.plz === '8054' && t.id === 'ewg_franz'); });
         }
 
         function renderSeasonSvg() {
-          if (!state.expertMode) {
-            expertPanel.classList.add('hidden');
-            return;
-          }
+          if (!state.expertMode) { expertPanel.classList.add('hidden'); return; }
           expertPanel.classList.remove('hidden');
           const prof = PROFILES[state.profile] || PROFILES.even;
-          const weights = prof.weights;
-          const sumW = weights.reduce(function (a, b) { return a + b; }, 0);
-          const monthlyKwh = weights.map(function (w) { return (state.consumption * w) / sumW; });
+          const sumW = prof.weights.reduce(function (a, b) { return a + b; }, 0);
+          const monthlyKwh = prof.weights.map(function (w) { return (state.consumption * w) / sumW; });
           const maxKwh = Math.max.apply(null, monthlyKwh);
-
-          const barW = 54;
-          const gap = 16;
-          const svgW = MONTHS.length * (barW + gap) + 30;
-          const svgH = 210;
-
-          let bars = '';
-          monthlyKwh.forEach(function (kwh, i) {
+          const barW = 54, gap = 16, svgW = MONTHS.length * (barW + gap) + 30, svgH = 210;
+          const bars = monthlyKwh.map(function (kwh, i) {
             const h = Math.max(12, Math.round((kwh / maxKwh) * 135));
             const x = 20 + i * (barW + gap);
             const y = 162 - h;
-            const isPeak = i === 0 || i === 1 || i === 10 || i === 11;
-            const fill = state.profile === 'summer' && (i >= 4 && i <= 7) ? '#0d9488' : (isPeak ? '#0f766e' : '#5eead4');
-            bars +=
-              '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" fill="' + fill + '" />' +
+            return '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="6" fill="#0f766e" />' +
               '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1a202c">' + Math.round(kwh) + '</text>' +
               '<text x="' + (x + barW / 2) + '" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="#4a5568">' + MONTHS[i] + '</text>';
-          });
-
-          seasonSvgWrap.innerHTML =
-            '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="' + svgH + '" role="img" aria-label="12-Monats-Saisonalität">' +
-              '<line x1="12" y1="162" x2="' + (svgW - 12) + '" y2="162" stroke="#cbd5e1" stroke-width="2" />' +
-              bars +
-            '</svg>';
+          }).join('');
+          seasonSvgWrap.innerHTML = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="' + svgH + '"><line x1="12" y1="162" x2="' + (svgW - 12) + '" y2="162" stroke="#cbd5e1" stroke-width="2" />' + bars + '</svg>';
         }
 
         function renderFix() {
@@ -1172,15 +448,11 @@
             if (b.pdfOnly) return -1;
             return annualCost(a) - annualCost(b);
           });
-
           fixCount.textContent = String(list.length);
 
           const priced = list.filter(function (t) { return !t.pdfOnly; });
           const cheapestCost = priced.length > 0 ? annualCost(priced[0]) : 0;
-          const avgCost = priced.length > 0
-            ? priced.reduce(function (sum, t) { return sum + annualCost(t); }, 0) / priced.length
-            : 0;
-
+          const avgCost = priced.length > 0 ? priced.reduce(function (s, t) { return s + annualCost(t); }, 0) / priced.length : 0;
           if (priced.length > 0) {
             summaryBadge.textContent = 'Günstigster Fixtarif: ' + fmtEuro(cheapestCost) + ' / Jahr';
             benchmarkDiffText.textContent = 'Schnitt sichtbarer Fixtarife: ' + fmtEuro(avgCost) + ' / Jahr';
@@ -1188,69 +460,30 @@
 
           let rank = 0;
           fixGrid.innerHTML = list.map(function (t) {
-            let priceHtml = '';
             if (t.pdfOnly) {
-              rank = 0;
-              priceHtml =
-                '<div class="price-block">' +
-                  '<div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value" style="font-size:1.05rem;">lt. Preisblatt PDF</span></div>' +
-                  '<div class="detail-row"><span>Netzgebiet</span><strong>' + t.grids.join(', ') + '</strong></div>' +
-                '</div>';
-            } else {
-              rank += 1;
-              const cost = annualCost(t);
-              const diffAvg = cost - avgCost;
-              const diffCheapest = cost - cheapestCost;
-              const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
-
-              priceHtml =
-                '<div class="price-block">' +
-                  '<div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div>' +
-                  '<div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (diffAvg <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(diffAvg) + '</strong></div>' +
-                  '<div class="detail-row"><span>Diff. zum Günstigsten</span><strong class="' + (diffCheapest === 0 ? 'diff-neg' : 'diff-pos') + '">' + (diffCheapest === 0 ? '0,00 €/Jahr (Platz 1)' : fmtDeltaEuro(diffCheapest)) + '</strong></div>' +
-                  '<div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div>' +
-                  '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div>' +
-                '</div>';
+              return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="badge badge-warn">PDF</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value" style="font-size:1.05rem;">lt. Preisblatt PDF</span></div></div><div class="card-note">' + t.note + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
             }
-
-            return (
-              '<article class="tariff-card">' +
-                '<div>' +
-                  '<div class="card-top">' +
-                    '<div>' +
-                      '<div class="provider-name">' + t.provider + '</div>' +
-                      '<div class="tariff-title">' + t.tariff + '</div>' +
-                    '</div>' +
-                    (t.pdfOnly ? '<span class="badge badge-warn">PDF</span>' : '<span class="rank-badge">#' + rank + '</span>') +
-                  '</div>' +
-                  '<div class="badges">' +
-                    t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') +
-                  '</div>' +
-                '</div>' +
-                priceHtml +
-                '<div class="card-note">' + t.note + '</div>' +
-                '<div class="card-footer">' +
-                  '<span class="region-tag">' + t.region + '</span>' +
-                  '<a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a>' +
-                '</div>' +
-              '</article>'
-            );
+            rank += 1;
+            const cost = annualCost(t);
+            const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
+            return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
           }).join('');
-
           renderSeasonSvg();
         }
 
         function populateComboSelects() {
           const pricedFix = FIX_TARIFFS.filter(function (t) { return !t.pdfOnly; });
-          comboFixSelect.innerHTML = pricedFix.map(function (t) {
-            return '<option value="' + t.id + '">' + t.provider + ' – ' + t.tariff + '</option>';
-          }).join('');
+          comboFixSelect.innerHTML = pricedFix.map(function (t) { return '<option value="' + t.id + '">' + t.provider + ' – ' + t.tariff + '</option>'; }).join('');
           comboFixSelect.value = state.comboFixId;
-
-          comboEegSelect.innerHTML = EEG_ITEMS.map(function (e) {
-            return '<option value="' + e.id + '">' + e.provider + ' – ' + e.tariff + '</option>';
-          }).join('');
+          comboEegSelect.innerHTML = EEG_ITEMS.map(function (e) { return '<option value="' + e.id + '">' + e.provider + ' – ' + e.tariff + '</option>'; }).join('');
           comboEegSelect.value = state.comboEegId;
+        }
+
+        function eegComboCost(baseFix, eeg, fixKwh, eegKwh) {
+          const fixCt = state.includeDiscount ? baseFix.discountCtYear1 : baseFix.energyCt;
+          const eegTotalCt = eeg.energyCt + (eeg.serviceCt || 0);
+          const entryFee = state.includeDiscount ? (eeg.entryFeeYear1 || 0) : 0;
+          return (fixKwh * fixCt) / 100 + baseFix.baseFeeMonth * 12 + (eegKwh * eegTotalCt) / 100 + eeg.baseFeeMonth * 12 + entryFee;
         }
 
         function renderEeg() {
@@ -1258,13 +491,10 @@
           const share = state.eegShare / 100;
           const eegKwh = state.consumption * share;
           const fixKwh = state.consumption - eegKwh;
-
           const baseFix = FIX_TARIFFS.find(function (t) { return t.id === state.comboFixId && !t.pdfOnly; }) || FIX_TARIFFS[2];
           const selectedEeg = EEG_ITEMS.find(function (e) { return e.id === state.comboEegId; }) || EEG_ITEMS[0];
-
-          const fixCt = state.includeDiscount ? baseFix.discountCtYear1 : baseFix.energyCt;
-          const pureFixCost = (state.consumption * fixCt) / 100 + baseFix.baseFeeMonth * 12;
-          const comboCost = (fixKwh * fixCt) / 100 + baseFix.baseFeeMonth * 12 + (eegKwh * selectedEeg.energyCt) / 100 + selectedEeg.baseFeeMonth * 12;
+          const pureFixCost = annualCost(baseFix);
+          const comboCost = eegComboCost(baseFix, selectedEeg, fixKwh, eegKwh);
           const diffVsFix = comboCost - pureFixCost;
 
           comboShareBadge.textContent = 'EEG-Anteil: ' + state.eegShare + ' % (' + Math.round(eegKwh).toLocaleString('de-AT') + ' kWh)';
@@ -1274,63 +504,22 @@
             '<span>Ersparnis / Diff.: <strong class="' + (diffVsFix <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(diffVsFix) + '</strong></span>';
 
           eegGrid.innerHTML = EEG_ITEMS.map(function (e) {
-            const estCombo = (fixKwh * fixCt) / 100 + baseFix.baseFeeMonth * 12 + (eegKwh * e.energyCt) / 100 + e.baseFeeMonth * 12;
+            const estCombo = eegComboCost(baseFix, e, fixKwh, eegKwh);
             const estDiff = estCombo - pureFixCost;
-            return (
-              '<article class="tariff-card">' +
-                '<div>' +
-                  '<div class="card-top">' +
-                    '<div>' +
-                      '<div class="provider-name">' + e.provider + '</div>' +
-                      '<div class="tariff-title">' + e.tariff + '</div>' +
-                    '</div>' +
-                    '<span class="rank-badge">EEG</span>' +
-                  '</div>' +
-                  '<div class="badges">' +
-                    e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') +
-                  '</div>' +
-                '</div>' +
-                '<div class="price-block">' +
-                  '<div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div>' +
-                  '<div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div>' +
-                  '<div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' +
-                  '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div>' +
-                '</div>' +
-                '<div class="card-note">' + e.note + '</div>' +
-                '<div class="card-footer">' +
-                  '<span class="region-tag">' + e.region + '</span>' +
-                  '<a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a>' +
-                '</div>' +
-              '</article>'
-            );
+            const entryLine = e.entryFeeYear1 > 0
+              ? '<div class="detail-row"><span>Einschreibgebühr (Jahr 1)</span><strong>' + fmtEuro(e.entryFeeYear1) + ' einmalig</strong></div>'
+              : '';
+            const serviceLine = e.serviceCt > 0
+              ? '<div class="detail-row"><span>Servicekomponente</span><strong>' + fmtCt(e.serviceCt) + '</strong></div>'
+              : '';
+            return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
           }).join('');
         }
 
         function renderFloaters() {
           floaterCount.textContent = String(FLOATER_ITEMS.length);
           floaterGrid.innerHTML = FLOATER_ITEMS.map(function (f) {
-            return (
-              '<article class="tariff-card floater-card">' +
-                '<div>' +
-                  '<div class="card-top">' +
-                    '<div>' +
-                      '<div class="provider-name">' + f.provider + '</div>' +
-                      '<div class="tariff-title">' + f.tariff + '</div>' +
-                    '</div>' +
-                    '<span class="badge badge-warn">Floater / Spot</span>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="price-block">' +
-                  '<div class="annual-row"><span class="annual-label">Marktindikation</span><span class="annual-value" style="font-size:1.05rem;">' + f.priceText + '</span></div>' +
-                  '<div class="detail-row"><span>Grundpreis</span><strong>' + f.baseFeeText + '</strong></div>' +
-                '</div>' +
-                '<div class="card-note">' + f.note + '</div>' +
-                '<div class="card-footer">' +
-                  '<span class="region-tag">Nicht 1:1 vergleichbar</span>' +
-                  '<a class="btn-link btn-link-outline" href="' + f.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a>' +
-                '</div>' +
-              '</article>'
-            );
+            return '<article class="tariff-card floater-card"><div><div class="card-top"><div><div class="provider-name">' + f.provider + '</div><div class="tariff-title">' + f.tariff + '</div></div><span class="badge badge-warn">Floater / Spot</span></div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Marktindikation</span><span class="annual-value" style="font-size:1.05rem;">' + f.priceText + '</span></div><div class="detail-row"><span>Grundpreis</span><strong>' + f.baseFeeText + '</strong></div></div><div class="card-note">' + f.note + '</div><div class="card-footer"><span class="region-tag">Nicht 1:1 vergleichbar</span><a class="btn-link btn-link-outline" href="' + f.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
           }).join('');
         }
 
@@ -1347,36 +536,25 @@
         consumptionInput.addEventListener('input', function () {
           const val = parseInt(consumptionInput.value, 10);
           state.consumption = isNaN(val) ? 3500 : Math.max(500, Math.min(30000, val));
-          renderFix();
-          renderEeg();
+          renderFix(); renderEeg();
         });
-
         discountToggle.addEventListener('change', function () {
           state.includeDiscount = discountToggle.checked;
           discountPill.classList.toggle('active', state.includeDiscount);
-          renderFix();
-          renderEeg();
+          renderFix(); renderEeg();
         });
-
         expertToggle.addEventListener('change', function () {
           state.expertMode = expertToggle.checked;
           expertPill.classList.toggle('active', state.expertMode);
           renderFix();
         });
-
         plzInput.addEventListener('input', function () {
           const clean = plzInput.value.replace(/[^0-9]/g, '').slice(0, 4);
           plzInput.value = clean;
           state.plz = clean.length === 4 ? resolveGrid(clean).code : 'ALL';
           renderFix();
         });
-
-        plzResetBtn.addEventListener('click', function () {
-          state.plz = 'ALL';
-          plzInput.value = '';
-          renderFix();
-        });
-
+        plzResetBtn.addEventListener('click', function () { state.plz = 'ALL'; plzInput.value = ''; renderFix(); });
         regionButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
             regionButtons.forEach(function (b) { b.classList.remove('active'); });
@@ -1385,7 +563,6 @@
             renderFix();
           });
         });
-
         profileChips.forEach(function (btn) {
           btn.addEventListener('click', function () {
             profileChips.forEach(function (b) { b.classList.remove('active'); });
@@ -1394,22 +571,9 @@
             renderSeasonSvg();
           });
         });
-
-        eegShareSlider.addEventListener('input', function () {
-          state.eegShare = parseInt(eegShareSlider.value, 10);
-          renderEeg();
-        });
-
-        comboFixSelect.addEventListener('change', function () {
-          state.comboFixId = comboFixSelect.value;
-          renderEeg();
-        });
-
-        comboEegSelect.addEventListener('change', function () {
-          state.comboEegId = comboEegSelect.value;
-          renderEeg();
-        });
-
+        eegShareSlider.addEventListener('input', function () { state.eegShare = parseInt(eegShareSlider.value, 10); renderEeg(); });
+        comboFixSelect.addEventListener('change', function () { state.comboFixId = comboFixSelect.value; renderEeg(); });
+        comboEegSelect.addEventListener('change', function () { state.comboEegId = comboEegSelect.value; renderEeg(); });
         tabFixBtn.addEventListener('click', function () { setTab('fix'); });
         tabEegBtn.addEventListener('click', function () { setTab('eeg'); });
         tabFloaterBtn.addEventListener('click', function () { setTab('floater'); });
@@ -1418,12 +582,9 @@
         renderFix();
         renderEeg();
         renderFloaters();
+        setTab('eeg');
       } catch (err) {
-        document.body.innerHTML =
-          '<main style="max-width:720px;margin:40px auto;padding:24px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;font-family:sans-serif;">' +
-            '<h1 style="color:#0f766e;margin-bottom:8px;">RegionalStrom AT – Fallback-Ansicht</h1>' +
-            '<p style="color:#4a5568;">Beim Initialisieren ist ein Fehler aufgetreten: ' + (err && err.message ? err.message : 'Unbekannt') + '</p>' +
-          '</main>';
+        document.body.innerHTML = '<main style="max-width:720px;margin:40px auto;padding:24px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;font-family:sans-serif;"><h1 style="color:#0f766e;margin-bottom:8px;">RegionalStrom AT – Fallback-Ansicht</h1><p style="color:#4a5568;">' + (err && err.message ? err.message : 'Unbekannt') + '</p></main>';
       }
     });
   </script>
