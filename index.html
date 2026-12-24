@@ -84,6 +84,7 @@
     .btn-region.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
     .grid-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid var(--primary-border); color: var(--primary); font-size: 0.82rem; font-weight: 700; }
+    .grid-badge.invalid { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
     .hint-text { font-size: 0.82rem; color: var(--text-muted); margin-top: 6px; }
 
     .btn-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 8px; font-size: 0.86rem; font-weight: 700; text-decoration: none; background: var(--primary); color: #ffffff; white-space: nowrap; }
@@ -100,6 +101,7 @@
 
     .notice-box { background: var(--warn-bg); border: 1px solid var(--warn-border); border-left: 5px solid var(--warn-border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; color: var(--warn-text); font-size: 0.92rem; }
     .notice-box strong { display: block; margin-bottom: 3px; }
+    .empty-box { background: var(--danger-bg); border: 1px solid var(--danger-border); border-left: 5px solid #dc2626; border-radius: var(--radius); padding: 16px 18px; color: var(--danger-text); font-size: 0.95rem; }
 
     .tariff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
     .tariff-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
@@ -173,10 +175,10 @@
         <div class="filter-group">
           <label for="plzInput">PLZ-Suche &amp; Netzgebiet</label>
           <div class="plz-input-row">
-            <input type="text" id="plzInput" inputmode="numeric" maxlength="4" placeholder="PLZ frei eingeben (z. B. 8054, 8051)" />
+            <input type="text" id="plzInput" inputmode="numeric" maxlength="4" placeholder="PLZ eingeben (leer = alle)" />
             <button type="button" class="btn-reset" id="plzResetBtn">Zurücksetzen</button>
           </div>
-          <div class="grid-badge" id="gridBadge">Netzbetreiber: Österreichweit (alle Netze)</div>
+          <div class="grid-badge" id="gridBadge">Netzbetreiber: Alle Netze (ohne PLZ-Filter)</div>
         </div>
 
         <div class="filter-group">
@@ -210,6 +212,7 @@
     </nav>
 
     <section id="panelFix" role="tabpanel">
+      <div class="empty-box hidden" id="fixEmptyBox"></div>
       <div class="tariff-grid" id="fixGrid"></div>
 
       <div class="card expert-panel hidden" id="expertPanel">
@@ -291,12 +294,20 @@
         };
         const MONTHS = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 
+        // Strikte Netz-Zuordnung: nur hinterlegte PLZs gelten als verifiziertes Netzgebiet.
+        const GRID_BY_PLZ = {
+          '8051': { code: '8051', label: 'E-Werk Gösting (EWG)' },
+          '8054': { code: '8054', label: 'Stromnetz Graz' },
+          '8650': { code: '8650', label: 'Netz Mürztal / Kindberg' },
+          '8605': { code: '8605', label: 'Netz Kapfenberg' }
+        };
+
         const FIX_TARIFFS = [
           { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, region: 'Graz', grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false },
           { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark-weit', grids: ['ALL'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false },
           { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Privat Klassik', energyCt: 15.78, discountCtYear1: 15.78, baseFeeMonth: 6.78, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054'], note: 'Klassischer Fixtarif im Netzgebiet Stromnetz Graz.', url: 'https://www.energie-graz.at', pdfOnly: false },
-          { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL', '9020'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false },
-          { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL', '4600'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false },
+          { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false },
+          { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false },
           { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark-weit', grids: ['ALL'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false },
           { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ['ALL'], badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false },
           { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false },
@@ -360,7 +371,9 @@
         ];
 
         const state = {
-          plz: 'ALL',
+          plzRaw: '',
+          gridCode: 'ALL',
+          plzStatus: 'empty', // 'empty' | 'valid' | 'invalid'
           region: 'Alle',
           consumption: 3500,
           includeDiscount: false,
@@ -392,6 +405,7 @@
         const panelEeg = document.getElementById('panelEeg');
         const panelFloater = document.getElementById('panelFloater');
 
+        const fixEmptyBox = document.getElementById('fixEmptyBox');
         const fixGrid = document.getElementById('fixGrid');
         const eegGrid = document.getElementById('eegGrid');
         const floaterGrid = document.getElementById('floaterGrid');
@@ -412,13 +426,23 @@
         function fmtDeltaEuro(v) { return (v > 0 ? '+' : '') + v.toFixed(2).replace('.', ',') + ' €/Jahr'; }
         function fmtCt(v) { return v.toFixed(2).replace('.', ',') + ' ct/kWh'; }
 
-        function resolveGrid(plz) {
-          if (!plz || plz === 'ALL') return { code: 'ALL', label: 'Österreichweit (alle Netze)' };
-          if (plz === '8051') return { code: '8051', label: 'E-Werk Gösting (EWG)' };
-          if (plz === '8054') return { code: '8054', label: 'Stromnetz Graz' };
-          if (plz === '8650') return { code: '8650', label: 'Netz Mürztal / Kindberg' };
-          if (plz === '8605') return { code: '8605', label: 'Netz Kapfenberg' };
-          return { code: 'ALL', label: 'Netzgebiet PLZ ' + plz };
+        function updatePlzState(raw) {
+          const clean = raw.replace(/[^0-9]/g, '').slice(0, 4);
+          plzInput.value = clean;
+          state.plzRaw = clean;
+
+          if (clean.length === 0) {
+            state.plzStatus = 'empty';
+            state.gridCode = 'ALL';
+            return;
+          }
+          if (clean.length === 4 && GRID_BY_PLZ[clean]) {
+            state.plzStatus = 'valid';
+            state.gridCode = GRID_BY_PLZ[clean].code;
+            return;
+          }
+          state.plzStatus = 'invalid';
+          state.gridCode = 'NONE';
         }
 
         function annualCost(tariff) {
@@ -427,13 +451,31 @@
         }
 
         function getFilteredFix() {
-          const matches = FIX_TARIFFS.filter(function (t) {
-            if (state.plz === '8054' && t.id === 'ewg_franz') return false;
-            if (state.plz !== 'ALL' && !t.grids.includes('ALL') && !t.grids.includes(state.plz)) return false;
+          if (state.plzStatus === 'invalid') {
+            return [];
+          }
+          return FIX_TARIFFS.filter(function (t) {
             if (state.region === 'Graz' && t.region !== 'Graz' && t.region !== 'Alle') return false;
-            return true;
+            if (state.region === 'Steiermark-weit' && t.region === 'Graz') return false;
+
+            if (state.plzStatus === 'empty') {
+              return true;
+            }
+            // Gültige PLZ: nur Anbieter, die in diesem Netz liefern (oder ALL).
+            return t.grids.includes('ALL') || t.grids.includes(state.gridCode);
           });
-          return matches.length > 0 ? matches : FIX_TARIFFS.filter(function (t) { return !(state.plz === '8054' && t.id === 'ewg_franz'); });
+        }
+
+        function getFilteredEeg() {
+          if (state.plzStatus === 'invalid') {
+            return [];
+          }
+          if (state.plzStatus === 'empty') {
+            return EEG_ITEMS;
+          }
+          return EEG_ITEMS.filter(function (e) {
+            return e.grids.includes('ALL') || e.grids.includes(state.gridCode);
+          });
         }
 
         function renderSeasonSvg() {
@@ -456,8 +498,15 @@
         }
 
         function renderFix() {
-          const gridInfo = resolveGrid(state.plz);
-          gridBadge.textContent = 'Netzbetreiber: ' + gridInfo.label;
+          gridBadge.classList.remove('invalid');
+          if (state.plzStatus === 'empty') {
+            gridBadge.textContent = 'Netzbetreiber: Alle Netze (ohne PLZ-Filter)';
+          } else if (state.plzStatus === 'valid') {
+            gridBadge.textContent = 'Netzbetreiber: ' + GRID_BY_PLZ[state.plzRaw].label;
+          } else {
+            gridBadge.classList.add('invalid');
+            gridBadge.textContent = 'Ungültige / nicht hinterlegte PLZ (' + (state.plzRaw || '–') + ')';
+          }
 
           const list = getFilteredFix().slice().sort(function (a, b) {
             if (a.pdfOnly && b.pdfOnly) return 0;
@@ -467,6 +516,17 @@
           });
           fixCount.textContent = String(list.length);
 
+          if (list.length === 0) {
+            fixGrid.innerHTML = '';
+            fixEmptyBox.classList.remove('hidden');
+            fixEmptyBox.innerHTML = '<strong>Keine Lieferanten für diese PLZ hinterlegt.</strong> Bei unbekannter oder nicht unterstützter PLZ werden absichtlich keine Tarife eingeblendet.';
+            summaryBadge.textContent = 'Günstigster Fixtarif: –';
+            benchmarkDiffText.textContent = 'Kein Vergleich möglich.';
+            renderSeasonSvg();
+            return;
+          }
+
+          fixEmptyBox.classList.add('hidden');
           const priced = list.filter(function (t) { return !t.pdfOnly; });
           const cheapestCost = priced.length > 0 ? annualCost(priced[0]) : 0;
           const avgCost = priced.length > 0 ? priced.reduce(function (s, t) { return s + annualCost(t); }, 0) / priced.length : 0;
@@ -477,9 +537,6 @@
 
           let rank = 0;
           fixGrid.innerHTML = list.map(function (t) {
-            if (t.pdfOnly) {
-              return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="badge badge-warn">PDF</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value" style="font-size:1.05rem;">lt. Preisblatt PDF</span></div></div><div class="card-note">' + t.note + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
-            }
             rank += 1;
             const cost = annualCost(t);
             const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
@@ -504,12 +561,20 @@
         }
 
         function renderEeg() {
-          eegCount.textContent = String(EEG_ITEMS.length);
+          const list = getFilteredEeg();
+          eegCount.textContent = String(list.length);
+
+          if (list.length === 0) {
+            eegSummaryEmpty();
+            eegGrid.innerHTML = '<div class="empty-box"><strong>Keine Energiegemeinschaft für diese PLZ hinterlegt.</strong></div>';
+            return;
+          }
+
           const share = state.eegShare / 100;
           const eegKwh = state.consumption * share;
           const fixKwh = state.consumption - eegKwh;
           const baseFix = FIX_TARIFFS.find(function (t) { return t.id === state.comboFixId && !t.pdfOnly; }) || FIX_TARIFFS[2];
-          const selectedEeg = EEG_ITEMS.find(function (e) { return e.id === state.comboEegId; }) || EEG_ITEMS[0];
+          const selectedEeg = list.find(function (e) { return e.id === state.comboEegId; }) || list[0];
           const pureFixCost = annualCost(baseFix);
           const comboCost = eegComboCost(baseFix, selectedEeg, fixKwh, eegKwh);
           const diffVsFix = comboCost - pureFixCost;
@@ -520,7 +585,7 @@
             '<span>Nur Fixtarif: <strong>' + fmtEuro(pureFixCost) + ' / Jahr</strong></span>' +
             '<span>Ersparnis / Diff.: <strong class="' + (diffVsFix <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(diffVsFix) + '</strong></span>';
 
-          eegGrid.innerHTML = EEG_ITEMS.map(function (e) {
+          eegGrid.innerHTML = list.map(function (e) {
             const estCombo = eegComboCost(baseFix, e, fixKwh, eegKwh);
             const estDiff = estCombo - pureFixCost;
             const entryLine = e.entryFeeYear1 > 0
@@ -531,6 +596,11 @@
               : '';
             return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
           }).join('');
+        }
+
+        function eegSummaryEmpty() {
+          comboShareBadge.textContent = 'EEG-Anteil: ' + state.eegShare + ' %';
+          comboSummary.innerHTML = '<span>Keine Kombination für diese PLZ verfügbar.</span>';
         }
 
         function renderFloaters() {
@@ -566,12 +636,13 @@
           renderFix();
         });
         plzInput.addEventListener('input', function () {
-          const clean = plzInput.value.replace(/[^0-9]/g, '').slice(0, 4);
-          plzInput.value = clean;
-          state.plz = clean.length === 4 ? resolveGrid(clean).code : 'ALL';
-          renderFix();
+          updatePlzState(plzInput.value);
+          renderFix(); renderEeg();
         });
-        plzResetBtn.addEventListener('click', function () { state.plz = 'ALL'; plzInput.value = ''; renderFix(); });
+        plzResetBtn.addEventListener('click', function () {
+          updatePlzState('');
+          renderFix(); renderEeg();
+        });
         regionButtons.forEach(function (btn) {
           btn.addEventListener('click', function () {
             regionButtons.forEach(function (b) { b.classList.remove('active'); });
