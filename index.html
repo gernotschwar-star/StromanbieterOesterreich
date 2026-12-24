@@ -42,6 +42,19 @@
     .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
     .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     .brand p { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
+    .status-meta {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
     .consumption-box { display: inline-flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; font-size: 0.88rem; font-weight: 600; }
@@ -134,6 +147,7 @@
       <div class="brand">
         <h1>RegionalStrom AT – Ehrlich ohne Werbebudget</h1>
         <p>Transparenter Stromvergleich (brutto inkl. 20 % USt., Differenz in €/Jahr)</p>
+        <div class="status-meta">Stand: 24.12.2026 · Enthält vorgemerkte Preisblätter (u. a. EWK MeinStrom ab 01.01.2027)</div>
       </div>
       <div class="header-controls">
         <label class="consumption-box" for="consumptionInput">
@@ -163,7 +177,7 @@
             <button type="button" class="btn-reset" id="plzResetBtn">Zurücksetzen</button>
           </div>
           <div class="grid-badge" id="gridBadge">Netzbetreiber: Österreichweit (alle Netze)</div>
-          <div class="hint-text" id="plzHint">Freie PLZ-Eingabe; interne Netz-Zuordnung für 8054 und 8051 aktiv.</div>
+          <div class="hint-text" id="plzHint">Freie PLZ-Eingabe; interne Netz-Zuordnung für 8054, 8051 und 8650 aktiv.</div>
         </div>
 
         <div class="filter-group">
@@ -215,9 +229,9 @@
       </div>
 
       <div class="excluded-box">
-        <h3>Ausgeschlossene / ohne fixen Online-Preis</h3>
+        <h3>Hinweise zu Preisblättern &amp; Ausschlüssen</h3>
         <p>
-          <strong>E-Werk Kindberg (MeinStrom)</strong>: Preisblatt nur als PDF beim Anbieter.
+          <strong>E-Werk Kindberg (MeinStrom 11/25)</strong> ist mit den Werten ab 01.01.2027 (19,14 ct/kWh brutto, 6,00 €/Monat brutto, unbefristet) vorgemerkt.
           <strong>Rückgewinnungs- / Werbebriefe ohne Cent-Angabe</strong> werden nicht bewertet – maßgeblich sind transparente Konditionen inkl. allfälliger Einmalgebühren.
         </p>
       </div>
@@ -264,7 +278,7 @@
   </main>
 
   <footer>
-    RegionalStrom AT – Alle Angaben ohne Gewähr, Preisbasis brutto inkl. 20 % USt. (reiner Energiepreis exkl. Netzentgelte).
+    RegionalStrom AT (Stand: 24.12.2026) – Alle Angaben ohne Gewähr, Preisbasis brutto inkl. 20 % USt. (reiner Energiepreis exkl. Netzentgelte).
   </footer>
 
   <script>
@@ -287,7 +301,7 @@
           { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ['ALL'], badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false },
           { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false },
           { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false },
-          { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom', energyCt: null, discountCtYear1: null, baseFeeMonth: null, region: 'Steiermark-weit', grids: ['8650'], badges: ['Preisblatt PDF', 'Netz 8650'], note: 'Regionales E-Werk im Mürztal – Werte lt. PDF beim Anbieter.', url: 'https://ewerk-kindberg.at/strom/strom-downloads/', pdfOnly: true }
+          { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark-weit', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false }
         ];
 
         const EEG_ITEMS = [
@@ -349,7 +363,7 @@
           includeDiscount: false,
           expertMode: false,
           profile: 'even',
-          activeTab: 'eeg',
+          activeTab: 'fix',
           eegShare: 30,
           comboFixId: 'energie_graz_klassik',
           comboEegId: 'beg_stmk_plus'
@@ -397,9 +411,10 @@
         function fmtCt(v) { return v.toFixed(2).replace('.', ',') + ' ct/kWh'; }
 
         function resolveGrid(plz) {
-          if (!plz || plz === 'ALL') return { code: 'ALL', label: 'Österreichweit (alle Netze)', note: '8054 = Stromnetz Graz (ohne E-Werk Gösting), 8051 = E-Werk Gösting.' };
+          if (!plz || plz === 'ALL') return { code: 'ALL', label: 'Österreichweit (alle Netze)', note: '8054 = Stromnetz Graz (ohne E-Werk Gösting), 8051 = E-Werk Gösting, 8650 = Kindberg.' };
           if (plz === '8051') return { code: '8051', label: 'E-Werk Gösting (EWG)', note: '8051 (Graz-Gösting): E-Werk Gösting verfügbar.' };
           if (plz === '8054') return { code: '8054', label: 'Stromnetz Graz (ohne E-Werk Gösting)', note: '8054 (Graz-Straßgang): E-Werk Gösting ist strikt ausgeschlossen.' };
+          if (plz === '8650') return { code: '8650', label: 'Netz Mürztal / Kindberg', note: '8650: E-Werk Kindberg (MeinStrom 11/25 ab 01.01.2027) im Netzgebiet.' };
           return { code: 'ALL', label: 'Netzgebiet PLZ ' + plz, note: 'Überregionale Tarife werden angezeigt.' };
         }
 
@@ -582,7 +597,7 @@
         renderFix();
         renderEeg();
         renderFloaters();
-        setTab('eeg');
+        setTab('fix');
       } catch (err) {
         document.body.innerHTML = '<main style="max-width:720px;margin:40px auto;padding:24px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;font-family:sans-serif;"><h1 style="color:#0f766e;margin-bottom:8px;">RegionalStrom AT – Fallback-Ansicht</h1><p style="color:#4a5568;">' + (err && err.message ? err.message : 'Unbekannt') + '</p></main>';
       }
