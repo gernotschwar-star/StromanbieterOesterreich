@@ -295,7 +295,7 @@
 
       function resolvePlz(clean) {
         if (!clean) return { status: 'empty', code: 'ALL', label: 'Alle Netze (ohne PLZ-Filter)' };
-        if (!/^\d{4}$/.test(clean)) return { status: 'invalid', code: 'NONE', label: 'Ungültige PLZ (' + clean + ')' };
+        if (!/^\d{4}$/.test(clean)) return { status: 'incomplete', code: 'NONE', label: 'Bitte 4-stellige PLZ eingeben (z. B. 8020, 8051, 8650, 8605)' };
         if (clean === '8051') return { status: 'valid', code: '8051', label: 'E-Werk Gösting (EWG)' };
         if (clean.startsWith('80')) return { status: 'valid', code: '8054', label: 'Stromnetz Graz' };
         if (clean === '8650') return { status: 'valid', code: '8650', label: 'Netz Mürztal / Kindberg' };
@@ -444,7 +444,7 @@
       }
 
       function getFilteredFix() {
-        if (state.plzStatus === 'invalid') return [];
+        if (state.plzStatus === 'incomplete') return [];
         return FIX_TARIFFS.filter(function (t) {
           if (state.region === 'Graz' && t.region !== 'Graz' && t.region !== 'Alle') return false;
           if (state.region === 'Steiermark-weit' && t.region === 'Graz') return false;
@@ -454,7 +454,7 @@
       }
 
       function getFilteredEeg() {
-        if (state.plzStatus === 'invalid') return [];
+        if (state.plzStatus === 'incomplete') return [];
         if (state.plzStatus === 'empty') return EEG_ITEMS;
         return EEG_ITEMS.filter(function (e) {
           return e.grids.includes('ALL') || e.grids.includes(state.gridCode);
@@ -481,8 +481,10 @@
       }
 
       function renderFix() {
-        gridBadge.classList.toggle('invalid', state.plzStatus === 'invalid');
-        gridBadge.textContent = 'Netzbetreiber: ' + state.gridLabel;
+        gridBadge.classList.toggle('invalid', state.plzStatus === 'incomplete');
+        gridBadge.textContent = state.plzStatus === 'incomplete'
+          ? state.gridLabel
+          : 'Netzbetreiber: ' + state.gridLabel;
 
         const list = getFilteredFix().slice().sort(function (a, b) {
           if (a.pdfOnly && b.pdfOnly) return 0;
@@ -495,9 +497,9 @@
         if (list.length === 0) {
           fixGrid.innerHTML = '';
           fixEmptyBox.classList.remove('hidden');
-          fixEmptyBox.innerHTML = '<strong>Keine Lieferanten für diese Eingabe.</strong> Bitte eine gültige 4-stellige österreichische PLZ eingeben oder zurücksetzen.';
+          fixEmptyBox.innerHTML = '<strong>Hinweis zur PLZ-Eingabe:</strong> Bitte eine vollständige 4-stellige österreichische PLZ eingeben (z. B. 8020, 8051, 8650, 8605) oder auf „Zurücksetzen“ klicken.';
           summaryBadge.textContent = 'Günstigster Fixtarif: –';
-          benchmarkDiffText.textContent = 'Kein Vergleich möglich.';
+          benchmarkDiffText.textContent = 'Wartet auf vollständige 4-stellige PLZ.';
           renderSeasonSvg();
           return;
         }
@@ -542,8 +544,8 @@
 
         if (list.length === 0) {
           comboShareBadge.textContent = 'EEG-Anteil: ' + state.eegShare + ' %';
-          comboSummary.innerHTML = '<span>Keine Kombination für diese Eingabe verfügbar.</span>';
-          eegGrid.innerHTML = '<div class="empty-box"><strong>Keine Energiegemeinschaft für diese Eingabe.</strong></div>';
+          comboSummary.innerHTML = '<span>Bitte eine vollständige 4-stellige PLZ eingeben.</span>';
+          eegGrid.innerHTML = '<div class="empty-box"><strong>Bitte eine vollständige 4-stellige PLZ eingeben.</strong></div>';
           return;
         }
 
