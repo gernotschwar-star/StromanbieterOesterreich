@@ -231,7 +231,7 @@
         <h3>Hinweise zu Preisblättern &amp; Ausschlüssen</h3>
         <p>
           <strong>E-Werk Kindberg (MeinStrom 11/25)</strong> ist mit den Werten ab 01.01.2027 (19,14 ct/kWh brutto, 6,00 €/Monat brutto, unbefristet) vorgemerkt.
-          <strong>Stadtwerke Kapfenberg</strong> bleibt bis zur Prüfung des aktuellen Brutto-Preisblatts als PDF-Hinweis geführt.
+          <strong>Stadtwerke Kapfenberg</strong> ist mit dem Haushalts-Preisblatt ab 15.10.2026 (19,44 ct/kWh brutto, 5,30 €/Monat brutto) enthalten.
           <strong>Rückgewinnungs- / Werbebriefe ohne Cent-Angabe</strong> werden nicht bewertet.
         </p>
       </div>
@@ -302,7 +302,7 @@
           { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false },
           { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false },
           { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark-weit', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false },
-          { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom Energieblatt', energyCt: null, discountCtYear1: null, baseFeeMonth: null, region: 'Steiermark-weit', grids: ['8605'], badges: ['Preisblatt prüfen', 'Regional'], note: 'Regionaler Anbieter – Brutto-Preisblatt beim Anbieter prüfen (nicht in Fix-Rangliste).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: true }
+          { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark-weit', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false }
         ];
 
         const EEG_ITEMS = [
@@ -315,7 +315,7 @@
             entryFeeYear1: 30.00,
             baseFeeMonth: 0.00,
             region: 'Steiermark-weit',
-            grids: ['ALL', '8054', '8051', '8650'],
+            grids: ['ALL', '8054', '8051', '8650', '8605'],
             badges: ['Teildeckung', '30 € einmalig', '1,20 ct Service'],
             note: '9,00 ct/kWh Richtwert, 1,20 ct/kWh Servicekomponente, 30,00 € einmalige Einschreibgebühr (Jahr 1).',
             url: 'https://www.beg-steiermark.at'
@@ -329,7 +329,7 @@
             entryFeeYear1: 0.00,
             baseFeeMonth: 2.50,
             region: 'Steiermark-weit',
-            grids: ['ALL', '8054', '8051', '8650'],
+            grids: ['ALL', '8054', '8051', '8650', '8605'],
             badges: ['Community-Marktplatz', 'Reststrom nötig'],
             note: 'Variabler Community-Richtwert (~9,26 ct/kWh, 2,50 €/Monat).',
             url: 'https://www.e-steiermark.com'
