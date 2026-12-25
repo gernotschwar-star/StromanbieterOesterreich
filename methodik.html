@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodik – RegionalStrom AT</title>
+  <meta name="description" content="Rechenlogik, Stichtage, Ausschlüsse und Trennung der Tarifkategorien bei RegionalStrom AT (strom-at.fyi).">
+  <style>
+    :root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 14px 16px 3rem; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 0.92rem; margin-bottom: 1.5rem; }
+    nav a { color: var(--primary); text-decoration: none; padding: 6px 12px; border-radius: 8px; }
+    nav a.active { color: #ffffff; background: var(--primary); }
+    h1 { color: var(--primary); margin: 0 0 0.5rem; font-size: 1.75rem; }
+    h2 { margin-top: 1.5rem; font-size: 1.2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-top: 0.75rem; }
+    ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Rechner</a>
+      <a href="methodik.html" class="active">Methodik</a>
+      <a href="quellen.html">Quellen &amp; Changelog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+
+    <h1>Methodik</h1>
+    <p class="muted">Stand: 24.12.2026 · Basisverbrauch: 3.500 kWh/Jahr · Reine Energiepreise brutto inkl. 20 % USt.</p>
+
+    <div class="card">
+      <h2>Was verglichen wird</h2>
+      <ul>
+        <li><strong>Brutto-Energiepreis:</strong> Arbeitspreis und Grundpreis inkl. 20 % USt., relativ zum günstigsten sichtbaren Fixtarif und zum Schnitt.</li>
+        <li><strong>Saubere Trennung:</strong> Fixtarife mit Preisgarantie, Energiegemeinschaften (EEG/BEG) und Floater/Spot werden getrennt geführt.</li>
+        <li><strong>Nachprüfbarkeit:</strong> Grundlage sind offizielle Preisblätter und Stichtage; Werbebriefe ohne belastbare Cent-Angabe fließen nicht ein.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Was bewusst fehlt</h2>
+      <ul>
+        <li>Netzentgelte, Elektrizitätsabgabe, Förderbeiträge und Zählergebühren (abhängig von Netzbetreiber und Anschluss).</li>
+        <li>Reststrom-Vollkosten bei Energiegemeinschaften – diese hängen vom individuellen Deckungsanteil ab.</li>
+      </ul>
+    </div>
+
+    <footer>
+      RegionalStrom AT (strom-at.fyi) – Korrekturen und Preisblätter an <a href="mailto:info@strom-at.fyi">info@strom-at.fyi</a>.
+    </footer>
+  </div>
+</body>
+</html>
