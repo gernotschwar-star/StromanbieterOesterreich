@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preisblätter & Changelog – RegionalStrom AT</title>
+  <meta name="description" content="Quellenregister, vorgemerkte Preisblätter, Ausschlüsse und Änderungsverlauf von RegionalStrom AT (strom-at.fyi).">
+  <style>
+    :root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); font-weight: 600; }
+    nav a { color: var(--primary); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    h1 { color: var(--primary); margin: 0 0 0.5rem; font-size: 1.75rem; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+    th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.8rem; background: #ccfbf1; color: #115e59; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="index.html">Rechner</a>
+      <a href="methodik.html">Methodik</a>
+      <a href="quellen.html">Quellen &amp; Changelog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+
+    <h1>Preisblätter &amp; Changelog</h1>
+    <p class="muted">Stand: 24.12.2026 · Alle Preise sind reine Energiepreise brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).</p>
+
+    <h2>Berücksichtigte &amp; vorgemerkte Preisblätter (Auswahl)</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Anbieter / Tarif</th>
+            <th>Status</th>
+            <th>Gültig ab</th>
+            <th>Konditionen (brutto)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>E-Werk Kindberg</strong> – MeinStrom 11/25</td>
+            <td><span class="badge">Vorgemerkt</span></td>
+            <td>01.01.2027</td>
+            <td>19,14 ct/kWh · 6,00 €/Monat · unbefristet</td>
+          </tr>
+          <tr>
+            <td><strong>Stadtwerke Kapfenberg</strong> – Haushalt</td>
+            <td><span class="badge">Aktiv</span></td>
+            <td>15.10.2026</td>
+            <td>19,44 ct/kWh · 5,30 €/Monat</td>
+          </tr>
+          <tr>
+            <td><strong>BEG Steiermark PLUS</strong> (Energiegemeinschaft)</td>
+            <td><span class="badge">Hinweis</span></td>
+            <td>laufend</td>
+            <td>Teildeckung + Reststrom; einmalig 30,00 € Einschreibgebühr</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-bottom:0;">Hinweis: Rückgewinnungs- und Werbebriefe ohne belastbare Cent-Angabe werden bewusst nicht bewertet.</p>
+    </div>
+
+    <h2>Changelog</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Änderung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>24.12.2026</td>
+            <td>Kontaktbereich für Ideen, Preisblatt-Updates &amp; Firmenanfragen ergänzt (<code>info@strom-at.fyi</code>).</td>
+          </tr>
+          <tr>
+            <td>24.12.2026</td>
+            <td>Stand aktualisiert inkl. vorgemerktem EWK-Preisblatt ab 01.01.2027 und getrennter Darstellung für Fix, Energiegemeinschaften und Floater/Spot.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Fehlt ein Preisblatt?</h2>
+    <p>Bitte mit offizieller Quelle (PDF oder Direktlink) und Gültigkeitsdatum an <a href="mailto:info@strom-at.fyi">info@strom-at.fyi</a> senden.</p>
+
+    <footer>
+      RegionalStrom AT (Stand: 24.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt.
+    </footer>
+  </div>
+</body>
+</html>
