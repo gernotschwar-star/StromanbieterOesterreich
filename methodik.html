@@ -1,23 +1,29 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Methodik – RegionalStrom AT</title>
-  <meta name="description" content="Rechenlogik, Stichtage, Ausschlüsse und Trennung der Tarifkategorien bei RegionalStrom AT (strom-at.fyi).">
+  <meta name="description" content="Rechenlogik, Stichtage, Ausschlüsse und Begründung gegen variable Tarife bei RegionalStrom AT (strom-at.fyi)." />
   <style>
-    :root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
+    :root { --primary: #0f766e; --bg: #f4f6f8; --card: #ffffff; --text: #1a202c; --muted: #4a5568; --border: #e2e8f0; --warn-border: #f59e0b; --danger-text: #991b1b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     .container { max-width: 1140px; margin: 0 auto; padding: 14px 16px 3rem; }
     nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 0.92rem; margin-bottom: 1.5rem; }
     nav a { color: var(--primary); text-decoration: none; padding: 6px 12px; border-radius: 8px; }
     nav a.active { color: #ffffff; background: var(--primary); }
-    h1 { color: var(--primary); margin: 0 0 0.5rem; font-size: 1.75rem; }
-    h2 { margin-top: 1.5rem; font-size: 1.2rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-top: 0.75rem; }
-    ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    h1 { color: var(--primary); margin: 0 0 0.4rem; font-size: 1.75rem; }
+    h2 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+    .card-warn { border-left: 5px solid var(--warn-border); }
+    ul { margin: 0.4rem 0 0 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    p { margin-bottom: 0.65rem; font-size: 0.94rem; }
+    p:last-child { margin-bottom: 0; }
+    .example-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 0.9rem; }
     .muted { color: var(--muted); font-size: 0.92rem; }
-    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -31,13 +37,13 @@
     </nav>
 
     <h1>Methodik</h1>
-    <p class="muted">Stand: 24.12.2026 · Basisverbrauch: 3.500 kWh/Jahr · Reine Energiepreise brutto inkl. 20 % USt.</p>
+    <p class="muted">Stand: 26.12.2026 · Basisverbrauch: 3.500 kWh/Jahr · Reine Energiepreise brutto inkl. 20 % USt.</p>
 
     <div class="card">
       <h2>Was verglichen wird</h2>
       <ul>
         <li><strong>Brutto-Energiepreis:</strong> Arbeitspreis und Grundpreis inkl. 20 % USt., relativ zum günstigsten sichtbaren Fixtarif und zum Schnitt.</li>
-        <li><strong>Saubere Trennung:</strong> Fixtarife mit Preisgarantie, Energiegemeinschaften (EEG/BEG) und Floater/Spot werden getrennt geführt.</li>
+        <li><strong>Saubere Trennung:</strong> Fixtarife mit Preisgarantie und Energiegemeinschaften (EEG/BEG inkl. Reststrom-Logik) werden getrennt geführt.</li>
         <li><strong>Nachprüfbarkeit:</strong> Grundlage sind offizielle Preisblätter und Stichtage; Werbebriefe ohne belastbare Cent-Angabe fließen nicht ein.</li>
       </ul>
     </div>
@@ -46,12 +52,36 @@
       <h2>Was bewusst fehlt</h2>
       <ul>
         <li>Netzentgelte, Elektrizitätsabgabe, Förderbeiträge und Zählergebühren (abhängig von Netzbetreiber und Anschluss).</li>
-        <li>Reststrom-Vollkosten bei Energiegemeinschaften – diese hängen vom individuellen Deckungsanteil ab.</li>
+        <li>Variable Tarife, Floater und Spotmarkt-Produkte (Begründung siehe unten).</li>
       </ul>
     </div>
 
+    <section class="card card-warn" id="no-variable-tariffs">
+      <h2 style="color: var(--primary);">Warum wir keine variablen und Spotmarkt-Tarife mehr listen</h2>
+      <p>
+        Dynamische und an den Börsenpreis gekoppelte Stromtarife klingen auf dem Papier oft attraktiv, schneiden in der Praxis für die meisten Haushalte jedoch schlechter ab als ein gut gewählter Fixpreis. Auf den reinen Großhandelspreis kommen zusätzlich Abwicklungsgebühren und die Umsatzsteuer – im Jahresverlauf 2026 lag der durchschnittliche Börsenpreis in Österreich (EPEX SPOT AT) bei rund <strong>15,39 ct/kWh netto</strong>. Inklusive 1,3 ct/kWh Vermittlungsgebühr und 20 % USt. entspricht das im Jahresschnitt rund <strong>20 ct/kWh brutto</strong> (nur für die reine Energie) und liegt damit deutlich über vielen Fixtarifen.
+      </p>
+      <p>
+        <strong>Besonders riskant ist der Winter-Effekt:</strong> Gerade in den kalten Monaten, wenn der Stromverbrauch (vor allem bei Wärmepumpen oder Elektroheizungen) am höchsten ist, ziehen auch die Börsenpreise stark an. In den letzten 30 Tagen vor Weihnachten 2026 lag der Spotmarkt-Schnitt bei <strong>26,54 ct/kWh netto</strong>. Ohne große Batteriespeicher, steuerbare E-Autos oder sehr flexible Lasten bleibt unterm Strich meist nur das volle Preisrisiko.
+      </p>
+      <div class="example-box">
+        <strong>Reales Rechenbeispiel auf Basis der Zahlen von 2026 (reine Energiekosten, ohne Netz &amp; Abgaben):</strong>
+        <p style="margin: 6px 0;">Angenommen, eine Wärmepumpe benötigt im Winterhalbjahr <strong>3.000 kWh</strong>:</p>
+        <ul>
+          <li>Fixpreis 2026 (~12,5 ct/kWh brutto): <strong>375 €</strong></li>
+          <li>Spotmarkt-Tarif im Winter 2026 (~33 ct/kWh brutto inkl. Gebühr &amp; USt.): <strong>990 €</strong></li>
+        </ul>
+        <p style="margin: 6px 0 0; color: var(--danger-text); font-weight: 700;">
+          Allein in einem Winter entstehen so über 600 € Mehrkosten – da fallen die günstigen Sommerstunden kaum ins Gewicht.
+        </p>
+      </div>
+      <p class="muted">
+        Wir konzentrieren uns daher bewusst auf Fixpreistarife – mit der klaren Empfehlung, den Anbieter idealerweise in den Sommermonaten (ca. <strong>April bis August</strong>) zu wechseln, wenn die Konditionen außerhalb der Heizsaison erfahrungsgemäß am günstigsten sind. <em>(Spezialfälle mit extrem hohem, flexibel steuerbarem Verbrauch decken wir hier bewusst nicht ab.)</em>
+      </p>
+    </section>
+
     <footer>
-      RegionalStrom AT (strom-at.fyi) – Korrekturen und Preisblätter an <a href="mailto:info@strom-at.fyi">info@strom-at.fyi</a>.
+      RegionalStrom AT (strom-at.fyi) – Korrekturen und Preisblätter an <a href="mailto:info@strom-at.fyi" style="color:var(--primary);">info@strom-at.fyi</a>.
     </footer>
   </div>
 </body>
