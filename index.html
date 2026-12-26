@@ -242,6 +242,7 @@
         <p>
           <strong>E-Werk Kindberg (MeinStrom 11/25)</strong> ist mit den Werten ab 01.01.2027 (19,14 ct/kWh brutto, 6,00 €/Monat brutto, unbefristet) vorgemerkt.
           <strong>Stadtwerke Kapfenberg</strong> ist mit dem Haushalts-Preisblatt ab 15.10.2026 (19,44 ct/kWh brutto, 5,30 €/Monat brutto) enthalten.
+          <strong>go green energy</strong> ist mit dem Preisblatt Stand 25.11.2026 und ALB Stand 15.06.2026 enthalten (PV/EEG lt. ALB 1.6 &amp; 2.3 zulässig; ggf. eigenes Produkt)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).
           <strong>Salzburg AG, TIWAG und VKW</strong> sind als vorgemerkte Einträge ohne Preisberechnung hinterlegt, bis aktuelle Brutto-Tarifblätter eingetragen sind.
           <strong>Variable Tarife (Floater / Spot) sowie Werbebriefe ohne Cent-Angabe</strong> werden bewusst nicht geführt.
         </p>
@@ -351,25 +352,30 @@
         return { status: 'valid', code: 'AT_OTHER', label: 'Netzgebiet PLZ ' + clean + ' (überregional)' };
       }
 
-      const ALL_GRIDS = ['ALL', 'AT_OTHER', '8054', '8650', '8605', 'WIEN', 'NOE', 'OOE', 'SBG', 'TIR_VBG', 'BGL', 'STMK', 'KTN'];
+      const ALL_GRIDS = ['ALL', 'AT_OTHER', '8051', '8054', '8650', '8605', 'WIEN', 'NOE', 'OOE', 'SBG', 'TIR_VBG', 'BGL', 'STMK', 'KTN'];
 
       const FIX_TARIFFS = [
-        { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, grids: ALL_GRIDS, badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Klassik', energyCt: 19.80, discountCtYear1: 17.28, baseFeeMonth: 6.96, grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', 'mit Rabatt 17,28 ct'], note: 'Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
-        { id: 'energie_graz_natur', provider: 'Energie Graz', tariff: 'Graz Naturstrom', energyCt: 21.18, discountCtYear1: 18.66, baseFeeMonth: 6.96, grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', '100 % Naturstrom'], note: 'Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
-        { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, grids: ALL_GRIDS, badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, grids: ALL_GRIDS, badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, grids: ALL_GRIDS, badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, grids: ALL_GRIDS, badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, grids: ALL_GRIDS, badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, grids: ALL_GRIDS, badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'energie_ried_power26', provider: 'Energie Ried', tariff: 'Power+26', energyCt: 13.19, discountCtYear1: 13.19, baseFeeMonth: 1.92, grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.01.2027'], note: '10,99 ct/kWh netto (13,19 ct brutto), 1,92 €/Monat brutto; Preisgarantie & Bindung bis 31.01.2027.', url: 'https://www.energie-ried.at', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'burgenland_fix', provider: 'Burgenland Energie', tariff: 'Fixpreis (1 Jahr)', energyCt: 15.85, discountCtYear1: 15.06, baseFeeMonth: 6.23, grids: ['BGL'], badges: ['Landesversorger', '12 Mon. Garantie', 'Smart Meter Rabatt'], note: '15,85 ct/kWh brutto (mit Smart-Meter-Rabatt 15,06 ct/kWh), 74,74 €/Jahr Grundpreis; 12 Monate Bindung.', url: 'https://www.burgenlandenergie.at/de/privat/oekostrom-tarifuebersicht/', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'wien_energie_optima', provider: 'Wien Energie', tariff: 'OPTIMA Entspannt plus', energyCt: 14.11, discountCtYear1: 14.11, baseFeeMonth: 5.28, grids: ['WIEN'], badges: ['Landesversorger', '12 Mon. Garantie'], note: '14,11 ct/kWh brutto inkl. 20 % USt. & 7 % Gebrauchsabgabe Wien (mit Rabatt); 12 Monate Bindung.', url: 'https://www.wienenergie.at/angebot/', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'evn_optima_garant', provider: 'EVN', tariff: 'Optima Garant Strom', energyCt: 24.43, discountCtYear1: 24.43, baseFeeMonth: 7.20, grids: ['NOE'], badges: ['Landesversorger', '12 Mon. Garantie'], note: '24,43 ct/kWh brutto (Preisblatt Okt. 2026), 86,40 €/Jahr Grundpreis; 12 Monate Preisgarantie & Bindung.', url: 'https://www.evn.at/home/strom/optimagarantstrom', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, discountBaseFeeMonth: 5.80, grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, discountBaseFeeMonth: 5.40, grids: ALL_GRIDS, badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Klassik', energyCt: 19.80, discountCtYear1: 17.28, baseFeeMonth: 6.96, discountBaseFeeMonth: 6.96, grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', 'mit Rabatt 17,28 ct'], note: 'Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
+        { id: 'energie_graz_natur', provider: 'Energie Graz', tariff: 'Graz Naturstrom', energyCt: 21.18, discountCtYear1: 18.66, baseFeeMonth: 6.96, discountBaseFeeMonth: 6.96, grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', '100 % Naturstrom'], note: 'Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
+        { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, discountBaseFeeMonth: 5.40, grids: ALL_GRIDS, badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, discountBaseFeeMonth: 4.96, grids: ALL_GRIDS, badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, discountBaseFeeMonth: 6.24, grids: ALL_GRIDS, badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, discountBaseFeeMonth: 5.99, grids: ALL_GRIDS, badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, discountBaseFeeMonth: 5.28, grids: ALL_GRIDS, badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, discountBaseFeeMonth: 7.20, grids: ALL_GRIDS, badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, discountBaseFeeMonth: 6.00, grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, discountBaseFeeMonth: 5.30, grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'energie_ried_power26', provider: 'Energie Ried', tariff: 'Power+26', energyCt: 13.19, discountCtYear1: 13.19, baseFeeMonth: 1.92, discountBaseFeeMonth: 1.92, grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.01.2027'], note: '10,99 ct/kWh netto (13,19 ct brutto), 1,92 €/Monat brutto; Preisgarantie & Bindung bis 31.01.2027.', url: 'https://www.energie-ried.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'energie_ried_inn4tler_power', provider: 'Energie Ried', tariff: 'INN4TLER Power+ (ab 01.01.2027)', energyCt: 17.76, discountCtYear1: 16.79, baseFeeMonth: 4.20, discountBaseFeeMonth: 4.20, grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.12.2027', '20 Gratis-Tage'], note: 'Stand 01.2026 (gültig ab 01.01.2027): 17,76 ct/kWh brutto, mit E-Mail + SEPA 20 Gratisstromtage (eff. 16,79 ct/kWh), 4,20 €/Monat brutto[span_9](start_span)[span_9](end_span).', url: 'https://www.energie-ried.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'gogreen_strom', provider: 'go green energy', tariff: 'strom (Fix bis 12/2028)', energyCt: 20.64, discountCtYear1: 20.64, baseFeeMonth: 4.00, discountBaseFeeMonth: 3.00, grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.12.2028', 'keine Bindung', 'PV/EEG lt. ALB'], note: 'Preisblatt 25.11.2026: 20,64 ct/kWh brutto, Grundpreis 4,00 €/Monat (mit Online-Bonus 3,00 €/Monat); 14 Tage Kündigungsfrist. PV/EEG lt. ALB 1.6 & 2.3 zulässig[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span).', url: 'https://www.gogreenenergy.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'gogreen_strom_plus', provider: 'go green energy', tariff: 'strom plus (Gesamtrechnung)', energyCt: 20.64, discountCtYear1: 20.64, baseFeeMonth: 6.00, discountBaseFeeMonth: 5.00, grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.12.2028', 'Gesamtrechnung', 'PV/EEG lt. ALB'], note: 'Preisblatt 25.11.2026: 20,64 ct/kWh brutto, inkl. Netzentgelt-Verrechnung; Grundpreis 6,00 €/Monat (mit Online-Bonus 5,00 €/Monat). PV/EEG lt. ALB 1.6 & 2.3 zulässig[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span).', url: 'https://www.gogreenenergy.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'gogreen_strom_future', provider: 'go green energy', tariff: 'strom future (UZ46)', energyCt: 21.24, discountCtYear1: 21.24, baseFeeMonth: 4.00, discountBaseFeeMonth: 3.00, grids: ALL_GRIDS, badges: ['Österreichweit', 'UZ46 Grüner Strom', 'Garantie bis 31.12.2028', 'PV/EEG lt. ALB'], note: 'Preisblatt 25.11.2026: 21,24 ct/kWh brutto (UZ46), Grundpreis 4,00 €/Monat (mit Online-Bonus 3,00 €/Monat); keine Bindung. PV/EEG lt. ALB 1.6 & 2.3 zulässig[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span).', url: 'https://www.gogreenenergy.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'gogreen_strom_plus_future', provider: 'go green energy', tariff: 'strom plus future (UZ46)', energyCt: 21.24, discountCtYear1: 21.24, baseFeeMonth: 6.00, discountBaseFeeMonth: 5.00, grids: ALL_GRIDS, badges: ['Österreichweit', 'UZ46 + Gesamtrechnung', 'Garantie bis 31.12.2028', 'PV/EEG lt. ALB'], note: 'Preisblatt 25.11.2026: 21,24 ct/kWh brutto (UZ46) inkl. Gesamtrechnung; Grundpreis 6,00 €/Monat (mit Online-Bonus 5,00 €/Monat). PV/EEG lt. ALB 1.6 & 2.3 zulässig[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span).', url: 'https://www.gogreenenergy.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'burgenland_fix', provider: 'Burgenland Energie', tariff: 'Fixpreis (1 Jahr)', energyCt: 15.85, discountCtYear1: 15.06, baseFeeMonth: 6.23, discountBaseFeeMonth: 6.23, grids: ['BGL'], badges: ['Landesversorger', '12 Mon. Garantie', 'Smart Meter Rabatt'], note: '15,85 ct/kWh brutto (mit Smart-Meter-Rabatt 15,06 ct/kWh), 74,74 €/Jahr Grundpreis; 12 Monate Bindung.', url: 'https://www.burgenlandenergie.at/de/privat/oekostrom-tarifuebersicht/', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'wien_energie_optima', provider: 'Wien Energie', tariff: 'OPTIMA Entspannt plus', energyCt: 14.11, discountCtYear1: 14.11, baseFeeMonth: 5.28, discountBaseFeeMonth: 5.28, grids: ['WIEN'], badges: ['Landesversorger', '12 Mon. Garantie'], note: '14,11 ct/kWh brutto inkl. 20 % USt. & 7 % Gebrauchsabgabe Wien (mit Rabatt); 12 Monate Bindung.', url: 'https://www.wienenergie.at/angebot/', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'evn_optima_garant', provider: 'EVN', tariff: 'Optima Garant Strom', energyCt: 24.43, discountCtYear1: 24.43, baseFeeMonth: 7.20, discountBaseFeeMonth: 7.20, grids: ['NOE'], badges: ['Landesversorger', '12 Mon. Garantie'], note: '24,43 ct/kWh brutto (Preisblatt Okt. 2026), 86,40 €/Jahr Grundpreis; 12 Monate Preisgarantie & Bindung.', url: 'https://www.evn.at/home/strom/optimagarantstrom', pdfOnly: false, verifiedOn: '26.12.2026' },
         { id: 'salzburg_ag_fix', provider: 'Salzburg AG', tariff: 'Fixtarif (Preisblatt prüfen)', energyCt: 0, discountCtYear1: 0, baseFeeMonth: 0, grids: ['SBG'], badges: ['Landesversorger', 'Preisblatt ausständig'], note: 'TODO: Aktuelles Preisblatt brutto inkl. 20 % USt. nachtragen.', url: 'https://www.salzburg-ag.at', pdfOnly: true, verifiedOn: '26.12.2026' },
         { id: 'tiwag_fix', provider: 'TIWAG', tariff: 'Fixtarif (Preisblatt prüfen)', energyCt: 0, discountCtYear1: 0, baseFeeMonth: 0, grids: ['TIR_VBG'], badges: ['Landesversorger', 'Preisblatt ausständig'], note: 'TODO: Aktuelles Preisblatt brutto inkl. 20 % USt. nachtragen.', url: 'https://www.tiwag.at', pdfOnly: true, verifiedOn: '26.12.2026' },
         { id: 'vkw_fix', provider: 'illwerke vkw', tariff: 'Fixtarif (Preisblatt prüfen)', energyCt: 0, discountCtYear1: 0, baseFeeMonth: 0, grids: ['TIR_VBG'], badges: ['Landesversorger', 'Preisblatt ausständig'], note: 'TODO: Aktuelles Preisblatt brutto inkl. 20 % USt. nachtragen.', url: 'https://www.vorarlbergnetz.at', pdfOnly: true, verifiedOn: '26.12.2026' }
@@ -412,7 +418,7 @@
           serviceCt: 0.00,
           entryFeeYear1: 0.00,
           baseFeeMonth: 8.88,
-          grids: ['ALL', 'AT_OTHER', '8054', '8051', 'STMK'],
+          grids: ['ALL', 'AT_OTHER', '8051', '8054', 'STMK'],
           badges: ['12 Mon. Bindung', 'Grundpreis beachten'],
           note: 'Tarif für Teilnehmer:innen an Energiegemeinschaften.',
           url: 'https://www.aae.at',
@@ -481,9 +487,16 @@
         state.gridLabel = info.label;
       }
 
+      function effectiveBaseFeeMonth(tariff) {
+        if (state.includeDiscount && typeof tariff.discountBaseFeeMonth === 'number') {
+          return tariff.discountBaseFeeMonth;
+        }
+        return tariff.baseFeeMonth;
+      }
+
       function annualCost(tariff) {
         const ct = state.includeDiscount ? tariff.discountCtYear1 : tariff.energyCt;
-        return (state.consumption * ct) / 100 + tariff.baseFeeMonth * 12;
+        return (state.consumption * ct) / 100 + effectiveBaseFeeMonth(tariff) * 12;
       }
 
       function getFilteredFix() {
@@ -562,16 +575,31 @@
           }
           const cost = annualCost(t);
           const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          const effFee = effectiveBaseFeeMonth(t);
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(effFee) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
+        populateComboSelects();
         renderSeasonSvg();
       }
 
       function populateComboSelects() {
-        const pricedFix = FIX_TARIFFS.filter(function (t) { return !t.pdfOnly; });
-        comboFixSelect.innerHTML = pricedFix.map(function (t) { return '<option value="' + t.id + '">' + t.provider + ' – ' + t.tariff + '</option>'; }).join('');
+        const filteredFix = getFilteredFix().filter(function (t) { return !t.pdfOnly; });
+        const pricedFix = filteredFix.length > 0 ? filteredFix : FIX_TARIFFS.filter(function (t) { return !t.pdfOnly; });
+        if (!pricedFix.some(function (t) { return t.id === state.comboFixId; })) {
+          state.comboFixId = pricedFix[0].id;
+        }
+        comboFixSelect.innerHTML = pricedFix.map(function (t) {
+          return '<option value="' + t.id + '">' + t.provider + ' – ' + t.tariff + '</option>';
+        }).join('');
         comboFixSelect.value = state.comboFixId;
-        comboEegSelect.innerHTML = EEG_ITEMS.map(function (e) { return '<option value="' + e.id + '">' + e.provider + ' – ' + e.tariff + '</option>'; }).join('');
+
+        const availableEeg = getFilteredEeg();
+        if (availableEeg.length > 0 && !availableEeg.some(function (e) { return e.id === state.comboEegId; })) {
+          state.comboEegId = availableEeg[0].id;
+        }
+        comboEegSelect.innerHTML = availableEeg.map(function (e) {
+          return '<option value="' + e.id + '">' + e.provider + ' – ' + e.tariff + '</option>';
+        }).join('');
         comboEegSelect.value = state.comboEegId;
       }
 
@@ -579,10 +607,11 @@
         const fixCt = state.includeDiscount ? baseFix.discountCtYear1 : baseFix.energyCt;
         const eegTotalCt = eeg.energyCt + (eeg.serviceCt || 0);
         const entryFee = state.includeDiscount ? (eeg.entryFeeYear1 || 0) : 0;
-        return (fixKwh * fixCt) / 100 + baseFix.baseFeeMonth * 12 + (eegKwh * eegTotalCt) / 100 + eeg.baseFeeMonth * 12 + entryFee;
+        return (fixKwh * fixCt) / 100 + effectiveBaseFeeMonth(baseFix) * 12 + (eegKwh * eegTotalCt) / 100 + eeg.baseFeeMonth * 12 + entryFee;
       }
 
       function renderEeg() {
+        populateComboSelects();
         const list = getFilteredEeg();
         eegCount.textContent = String(list.length);
 
