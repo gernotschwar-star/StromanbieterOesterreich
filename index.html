@@ -150,6 +150,7 @@
     .combo-box { background: #f0fdfa; border: 1px solid var(--primary-border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
     .combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; align-items: end; margin-top: 12px; }
     .combo-summary { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--primary-border); font-size: 0.92rem; }
+    .eeg-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
 
     .expert-panel { margin-top: 20px; }
     .expert-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -296,7 +297,14 @@
     <section id="panelEeg" class="hidden" role="tabpanel">
       <div class="notice-box">
         <strong>Teildeckung &amp; Reststrom kombinieren</strong>
-        Energiegemeinschaften (EEG/BEG/smartCOMMUNITY) ersetzen keinen Hauptlieferanten. Der Reststrom läuft weiter über deinen gewählten Fixtarif. Bei BEG Steiermark PLUS fällt laut Konditionen eine einmalige Einschreibgebühr von 30,00 € an.
+        Energiegemeinschaften (BEG/EEG) ersetzen keinen Hauptlieferanten. Der Reststrom läuft weiter über deinen Fixtarif. Bei BEG/EEG sind zusätzlich Netzrabatte (lokal/regional) sowie etwaige Beitritts- oder Kautionsbedingungen im Vereinsstatut zu prüfen.
+      </div>
+
+      <div class="eeg-filter-row" role="group" aria-label="EEG-Kategoriefilter">
+        <button type="button" class="chip-btn active" data-eeg-cat="all">Alle</button>
+        <button type="button" class="chip-btn" data-eeg-cat="beg">BEG (AT)</button>
+        <button type="button" class="chip-btn" data-eeg-cat="eeg">EEG (Regional)</button>
+        <button type="button" class="chip-btn" data-eeg-cat="p2p_rest">Reststrom / P2P</button>
       </div>
 
       <div class="combo-box">
@@ -338,7 +346,7 @@
   </main>
 
   <footer>
-    RegionalStrom AT (Stand: 26.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).
+    RegionalStrom AT (Stand: 26.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben; bei EEG/BEG teils Vereins-Netto-Richtwerte).
   </footer>
 
   <script>
@@ -401,44 +409,167 @@
         {
           id: 'beg_stmk_plus',
           provider: 'BEG Steiermark PLUS',
-          tariff: 'Bürgerenergiegemeinschaft & R-EEGs',
+          tariff: 'Bürgerenergiegemeinschaft (2026)',
+          category: 'beg',
           energyCt: 9.00,
-          serviceCt: 1.20,
+          serviceCt: 0.00,
           entryFeeYear1: 30.00,
           baseFeeMonth: 0.00,
           grids: ALL_GRIDS,
-          badges: ['Teildeckung', '30 € einmalig', '1,20 ct Service'],
-          note: '9,00 ct/kWh Richtwert, 1,20 ct/kWh Servicekomponente, 30,00 € einmalige Einschreibgebühr (Jahr 1).',
-          url: 'https://www.beg-steiermark.at',
-          verifiedOn: '24.12.2026'
+          badges: ['Österreichweit', 'BEG', '9,00 ct Richtwert'],
+          note: 'Energiebezugspreis 2026: 9,00 ct/kWh (keine USt. lt. § 6 Abs. 1 Z 27 UStG); Beitritts-/Einschreibgebühr separat prüfen.',
+          url: 'https://www.beg-steiermark.at/',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'beg_stmk_reg',
+          provider: 'BEG Steiermark PLUS',
+          tariff: 'Energieregionen (Kainachtal, Feldkirchen, Lipizzanerheimat)',
+          category: 'eeg',
+          energyCt: 10.50,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 0.00,
+          grids: ['STMK', '8054', '8051', 'ALL'],
+          badges: ['Regional', 'R-EEG', 'Netz-Ersparnis'],
+          note: 'Netto-Bezugspreis 10,50 ct/kWh (2026) in ausgewählten steirischen Regionen; zusätzl. Reduktionen bei Netzentgelt/Abgaben möglich.',
+          url: 'https://www.beg-steiermark.at/',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'fronius_beg',
+          provider: 'Fronius Energiegemeinschaft',
+          tariff: 'Bürgerenergiegemeinschaft (AT)',
+          category: 'beg',
+          energyCt: 8.90,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 0.00,
+          grids: ALL_GRIDS,
+          badges: ['Österreichweit', 'BEG', 'keine Grundgebühr'],
+          note: 'Regionsübergreifende BEG (8,90 ct/kWh netto, keine laufenden Mitgliedsbeiträge lt. Vergleichsstand Nov. 2026).',
+          url: 'https://www.fronius-energemeinschaft.at',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'eg_austria',
+          provider: 'EG Austria (Graz)',
+          tariff: 'BEG Österreich / EEG Regional',
+          category: 'beg',
+          energyCt: 8.95,
+          serviceCt: 1.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 1.00,
+          grids: ALL_GRIDS,
+          badges: ['Graz / AT', 'BEG & EEG', '12 €/Jahr Zählpunkt'],
+          note: '8,95 ct/kWh exkl. Steuer + ca. 1,00 ct/kWh Service (Austria) bzw. 1,20 ct (regional) + 12 € je Zählpunkt/Jahr.',
+          url: 'https://www.eg-austria.at/tarife',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'neoom_beg',
+          provider: 'neoom',
+          tariff: 'Bürgerenergiegemeinschaft (App)',
+          category: 'beg',
+          energyCt: 12.00,
+          serviceCt: 1.20,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 1.00,
+          grids: ALL_GRIDS,
+          badges: ['Österreichweit', 'BEG', '1,00 €/Mon. Betrieb'],
+          note: '12,00 ct/kWh inkl. USt. + 1,2 ct/kWh Servicebeitrag + 1,00 €/Monat Betriebskosten (Kaution bis 50 € möglich).',
+          url: 'https://www.neoom.com',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'eg_oe',
+          provider: 'EG-OE',
+          tariff: 'Energiegemeinschaft für Österreich',
+          category: 'beg',
+          energyCt: 12.00,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 0.00,
+          grids: ALL_GRIDS,
+          badges: ['Österreichweit', 'BEG', 'monatlich kündbar'],
+          note: '12,00 ct/kWh brutto (ab 01.11.2026), 0 € Grundgebühr beim Bezug.',
+          url: 'https://www.eg-oe.at',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'beg_kaernten',
+          provider: 'BEG Kärnten',
+          tariff: 'Bürgerenergiegemeinschaft',
+          category: 'beg',
+          energyCt: 12.00,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 0.00,
+          grids: ALL_GRIDS,
+          badges: ['Österreichweit offen', 'BEG', 'jederzeit kündbar'],
+          note: '12,00 ct/kWh inkl. 20 % USt., keine Anmelde- oder Grundgebühr.',
+          url: 'https://www.beg-kaernten.at',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'energiegemeinschaft_info',
+          provider: 'energiegemeinschaft.info',
+          tariff: 'BEN – BEG (Q4 2026)',
+          category: 'beg',
+          energyCt: 9.95,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 0.00,
+          grids: ALL_GRIDS,
+          badges: ['Österreichweit', 'BEN-BEG', '50 € Kaution'],
+          note: '9,95 ct/kWh netto (Q4 2026), keine Beitritts- oder Grundgebühr (50 € Kaution je Bezugszählpunkt).',
+          url: 'https://energiegemeinschaft.info/tarife/',
+          verifiedOn: '26.12.2026'
+        },
+        {
+          id: 'eg_aichfeld',
+          provider: 'EG Aichfeld',
+          tariff: 'Regionale EEG (Murtal)',
+          category: 'eeg',
+          energyCt: 9.00,
+          serviceCt: 0.00,
+          entryFeeYear1: 0.00,
+          baseFeeMonth: 2.00,
+          grids: ['STMK', 'ALL'],
+          badges: ['Steiermark', 'EEG', '2,00 €/Mon.'],
+          note: '9,00 ct/kWh netto (Bezug & Einspeisung), 2,00 € Grundgebühr je Zählpunkt/Monat.',
+          url: 'https://www.eg-aichfeld.at',
+          verifiedOn: '26.12.2026'
         },
         {
           id: 'smart_community',
           provider: 'Energie Steiermark',
-          tariff: 'smartCOMMUNITY',
+          tariff: 'smartCOMMUNITY (Energiedepot)',
+          category: 'p2p',
           energyCt: 9.26,
           serviceCt: 0.00,
           entryFeeYear1: 0.00,
           baseFeeMonth: 2.50,
           grids: ALL_GRIDS,
-          badges: ['Community-Marktplatz', 'Reststrom nötig'],
-          note: 'Variabler Community-Richtwert (~9,26 ct/kWh, 2,50 €/Monat).',
-          url: 'https://www.e-steiermark.com',
-          verifiedOn: '24.12.2026'
+          badges: ['P2P / kein EEG', '12 Mon. Gebühr frei'],
+          note: 'Handels-Schnitt Sept. 2026 (9,26 ct/kWh); regulär 2,50 €/Monat (Neukunden 12 Mon. frei), keine Netzrabatte wie EEG.',
+          url: 'https://www.e-steiermark.com/privat/produkte/energiegemeinschaft',
+          verifiedOn: '26.12.2026'
         },
         {
-          id: 'aae_eeg',
+          id: 'aae_community',
           provider: 'AAE Naturstrom',
-          tariff: 'Energiegemeinschaft',
-          energyCt: 14.28,
+          tariff: 'Natur.community 2.1 (Reststrom)',
+          category: 'rest',
+          energyCt: 19.08,
           serviceCt: 0.00,
           entryFeeYear1: 0.00,
-          baseFeeMonth: 8.88,
-          grids: ['ALL', 'AT_OTHER', '8051', '8054', 'STMK'],
-          badges: ['12 Mon. Bindung', 'Grundpreis beachten'],
-          note: 'Tarif für Teilnehmer:innen an Energiegemeinschaften.',
-          url: 'https://www.aae.at',
-          verifiedOn: '24.12.2026'
+          baseFeeMonth: 0.00,
+          grids: ALL_GRIDS,
+          badges: ['Reststrom-Produkt', '12 Mon. Garantie'],
+          note: 'Kein EEG-Ersatz, sondern Reststrom-Tarif für EEG-Teilnehmer (Winter-Richtwert 19,08 ct/kWh brutto).',
+          url: 'https://aae.at/stromprodukte/stromprodukte-privat/',
+          verifiedOn: '26.12.2026'
         }
       ];
 
@@ -452,6 +583,7 @@
         expertMode: false,
         profile: 'even',
         activeTab: 'fix',
+        eegCategory: 'all',
         eegShare: 30,
         comboFixId: 'energie_graz_klassik',
         comboEegId: 'beg_stmk_plus'
@@ -465,6 +597,7 @@
       const plzInput = document.getElementById('plzInput');
       const plzResetBtn = document.getElementById('plzResetBtn');
       const profileChips = document.querySelectorAll('.chip-btn[data-profile]');
+      const eegCatChips = document.querySelectorAll('.chip-btn[data-eeg-cat]');
       const gridBadge = document.getElementById('gridBadge');
       const summaryBadge = document.getElementById('summaryBadge');
       const benchmarkDiffText = document.getElementById('benchmarkDiffText');
@@ -523,12 +656,18 @@
         });
       }
 
+      function matchesEegCategory(e) {
+        if (state.eegCategory === 'all') return true;
+        if (state.eegCategory === 'p2p_rest') return e.category === 'p2p' || e.category === 'rest';
+        return e.category === state.eegCategory;
+      }
+
       function getFilteredEeg() {
         if (state.plzStatus === 'incomplete') return [];
-        if (state.plzStatus === 'empty') return EEG_ITEMS;
-        return EEG_ITEMS.filter(function (e) {
-          return e.grids.includes('ALL') || e.grids.includes(state.gridCode);
-        });
+        const base = state.plzStatus === 'empty'
+          ? EEG_ITEMS
+          : EEG_ITEMS.filter(function (e) { return e.grids.includes('ALL') || e.grids.includes(state.gridCode); });
+        return base.filter(matchesEegCategory);
       }
 
       function renderSeasonSvg() {
@@ -586,9 +725,6 @@
         let rank = 0;
         fixGrid.innerHTML = list.map(function (t) {
           rank += 1;
-          if (t.pdfOnly) {
-            return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">Info</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">Preisblatt prüfen</span></div><div class="detail-row"><span>Status</span><strong>Noch nicht hinterlegt</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
-          }
           const cost = annualCost(t);
           const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
           const effFee = effectiveBaseFeeMonth(t);
@@ -622,8 +758,7 @@
       function eegComboCost(baseFix, eeg, fixKwh, eegKwh) {
         const fixCt = state.includeDiscount ? baseFix.discountCtYear1 : baseFix.energyCt;
         const eegTotalCt = eeg.energyCt + (eeg.serviceCt || 0);
-        const entryFee = state.includeDiscount ? (eeg.entryFeeYear1 || 0) : 0;
-        return (fixKwh * fixCt) / 100 + effectiveBaseFeeMonth(baseFix) * 12 + (eegKwh * eegTotalCt) / 100 + eeg.baseFeeMonth * 12 + entryFee;
+        return (fixKwh * fixCt) / 100 + effectiveBaseFeeMonth(baseFix) * 12 + (eegKwh * eegTotalCt) / 100 + eeg.baseFeeMonth * 12;
       }
 
       function renderEeg() {
@@ -633,8 +768,8 @@
 
         if (list.length === 0) {
           comboShareBadge.textContent = 'EEG-Anteil: ' + state.eegShare + ' %';
-          comboSummary.innerHTML = '<span>Bitte eine vollständige 4-stellige PLZ eingeben.</span>';
-          eegGrid.innerHTML = '<div class="empty-box"><strong>Bitte eine vollständige 4-stellige PLZ eingeben.</strong></div>';
+          comboSummary.innerHTML = '<span>Keine passenden Einträge für diese PLZ / Kategorie.</span>';
+          eegGrid.innerHTML = '<div class="empty-box"><strong>Keine passenden EEG/BEG-Einträge gefunden.</strong> Bitte PLZ oder Kategoriefilter anpassen.</div>';
           return;
         }
 
@@ -657,12 +792,13 @@
           const estCombo = eegComboCost(baseFix, e, fixKwh, eegKwh);
           const estDiff = estCombo - pureFixCost;
           const entryLine = e.entryFeeYear1 > 0
-            ? '<div class="detail-row"><span>Einschreibgebühr (Jahr 1)</span><strong>' + fmtEuro(e.entryFeeYear1) + ' einmalig</strong></div>'
+            ? '<div class="detail-row"><span>Einschreibgebühr (separat)</span><strong>' + fmtEuro(e.entryFeeYear1) + ' einmalig</strong></div>'
             : '';
           const serviceLine = e.serviceCt > 0
             ? '<div class="detail-row"><span>Servicekomponente</span><strong>' + fmtCt(e.serviceCt) + '</strong></div>'
             : '';
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          const catLabel = e.category === 'beg' ? 'BEG' : (e.category === 'eeg' ? 'EEG' : 'INFO');
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">' + catLabel + '</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
       }
 
@@ -703,6 +839,14 @@
           btn.classList.add('active');
           state.profile = btn.getAttribute('data-profile');
           renderSeasonSvg();
+        });
+      });
+      eegCatChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          eegCatChips.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.eegCategory = btn.getAttribute('data-eeg-cat');
+          renderEeg();
         });
       });
       eegShareSlider.addEventListener('input', function () { state.eegShare = parseInt(eegShareSlider.value, 10); renderEeg(); });
