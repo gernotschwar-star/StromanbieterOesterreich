@@ -105,7 +105,6 @@
 
     .tariff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
     .tariff-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .tariff-card.floater-card { border-top: 4px solid var(--warn-border); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .provider-name { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -115,14 +114,13 @@
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .badge { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #edf2f7; color: #2d3748; border: 1px solid var(--border-light); }
     .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fcd34d; }
 
     .price-block { background: var(--bg); border-radius: 10px; padding: 12px 14px; }
-    .annual-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 8px; }
+    .annual-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 8px; }
     .annual-label { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
-    .annual-value { font-size: 1.32rem; font-weight: 800; }
-    .detail-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
-    .detail-row strong { color: var(--text); }
+    .annual-value { font-size: 1.32rem; font-weight: 800; text-align: right; line-height: 1.25; }
+    .detail-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+    .detail-row strong { color: var(--text); text-align: right; }
     .diff-neg { color: var(--primary); font-weight: 800; }
     .diff-pos { color: #b91c1c; font-weight: 800; }
     .card-note { font-size: 0.84rem; color: var(--text-muted); }
@@ -152,18 +150,18 @@
 </head>
 <body>
   <nav style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; max-width:1140px; margin:14px auto 0; padding:8px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; font-weight:600; font-size:0.92rem;">
-  <a href="index.html" style="color:#ffffff; background:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Rechner</a>
-  <a href="methodik.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Methodik</a>
-  <a href="quellen.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Quellen &amp; Changelog</a>
-  <a href="faq.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">FAQ</a>
-  <a href="kontakt.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Kontakt</a>
-</nav>
+    <a href="index.html" style="color:#ffffff; background:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Rechner</a>
+    <a href="methodik.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Methodik</a>
+    <a href="quellen.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Quellen &amp; Changelog</a>
+    <a href="faq.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">FAQ</a>
+    <a href="kontakt.html" style="color:#0f766e; text-decoration:none; padding:6px 12px; border-radius:8px;">Kontakt</a>
+  </nav>
   <header>
     <div class="header-inner">
       <div class="brand">
         <h1>RegionalStrom AT – Ehrlich ohne Werbebudget</h1>
         <p>Transparenter Stromvergleich (brutto inkl. 20 % USt., Differenz in €/Jahr)</p>
-        <div class="status-meta">Stand: 24.12.2026 · Enthält vorgemerkte Preisblätter (u. a. EWK MeinStrom ab 01.01.2027)</div>
+        <div class="status-meta">Stand: 25.12.2026 · Nur Fixtarife &amp; Energiegemeinschaften (ohne variable Tarife)</div>
       </div>
       <div class="header-controls">
         <label class="consumption-box" for="consumptionInput">
@@ -220,9 +218,6 @@
       <button type="button" class="tab-btn" id="tabEegBtn" role="tab" aria-selected="false">
         Energiegemeinschaften <span class="tab-count" id="eegCount">0</span>
       </button>
-      <button type="button" class="tab-btn" id="tabFloaterBtn" role="tab" aria-selected="false">
-        Floater &amp; Spot (separat) <span class="tab-count" id="floaterCount">0</span>
-      </button>
     </nav>
 
     <section id="panelFix" role="tabpanel">
@@ -249,7 +244,7 @@
         <p>
           <strong>E-Werk Kindberg (MeinStrom 11/25)</strong> ist mit den Werten ab 01.01.2027 (19,14 ct/kWh brutto, 6,00 €/Monat brutto, unbefristet) vorgemerkt.
           <strong>Stadtwerke Kapfenberg</strong> ist mit dem Haushalts-Preisblatt ab 15.10.2026 (19,44 ct/kWh brutto, 5,30 €/Monat brutto) enthalten.
-          <strong>Rückgewinnungs- / Werbebriefe ohne Cent-Angabe</strong> werden nicht bewertet.
+          <strong>Variable Tarife (Floater / Spot) sowie Werbebriefe ohne Cent-Angabe</strong> werden bewusst nicht geführt.
         </p>
       </div>
     </section>
@@ -285,13 +280,6 @@
       <div class="tariff-grid" id="eegGrid"></div>
     </section>
 
-    <section id="panelFloater" class="hidden" role="tabpanel">
-      <div class="notice-box">
-        <strong>Separater Bereich: Floater, Spot &amp; Kombimodelle sind nicht 1:1 mit Fixtarifen vergleichbar</strong>
-        Börsen-, Floater- und Mischmodelle schwanken und bergen im Winter ein deutliches Preisrisiko.
-      </div>
-      <div class="tariff-grid" id="floaterGrid"></div>
-    </section>
     <section class="feedback-box" id="feedbackBox" aria-label="Feedback und Kontakt">
       <h3>Ideen, Preisblatt-Updates &amp; Firmenanfragen</h3>
       <p class="hint-text" style="margin-top:0;">
@@ -303,11 +291,10 @@
         <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
     </section>
-
   </main>
 
   <footer>
-    RegionalStrom AT (Stand: 24.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).
+    RegionalStrom AT (Stand: 25.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).
   </footer>
 
   <script>
@@ -333,7 +320,8 @@
       const FIX_TARIFFS = [
         { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, region: 'Graz', grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark-weit', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Privat Klassik', energyCt: 15.78, discountCtYear1: 15.78, baseFeeMonth: 6.78, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054'], note: 'Klassischer Fixtarif im Netzgebiet Stromnetz Graz.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Klassik', energyCt: 19.80, discountCtYear1: 17.28, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', 'mit Rabatt 17,28 ct'], note: 'Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
+        { id: 'energie_graz_natur', provider: 'Energie Graz', tariff: 'Graz Naturstrom', energyCt: 21.18, discountCtYear1: 18.66, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', '100 % Naturstrom'], note: 'Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
         { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark-weit', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
@@ -341,7 +329,7 @@
         { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark-weit', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark-weit', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false }
+        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark-weit', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' }
       ];
 
       const EEG_ITEMS = [
@@ -376,58 +364,6 @@
           verifiedOn: '24.12.2026'
         },
         {
-  provider: "Energie Graz",
-  tariff: "Graz Strom Klassik",
-  category: "fix", // Fix & Preisgarantie
-  region: "Graz",
-  guaranteeMonths: 12, // ggf. an aktuelles Preisblatt anpassen
-  binding: "Keine Bindung",
-  workPriceGrossCt: 19.80, // regulär brutto inkl. 20 % USt.
-  promoWorkPriceGrossCt: 17.28, // Rabatt-Preis brutto inkl. 20 % USt.
-  baseFeeGrossMonth: 6.96, // 6,96 €/Monat
-  checkedAt: "2026-12-25",
-  note: "Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.",
-  url: "https://www.energie-graz.at/"
-},
-{
-  provider: "Energie Graz",
-  tariff: "Graz Naturstrom",
-  category: "fix",
-  region: "Graz",
-  guaranteeMonths: 12, // ggf. an aktuelles Preisblatt anpassen
-  binding: "Keine Bindung",
-  workPriceGrossCt: 21.18, // regulär brutto inkl. 20 % USt.
-  promoWorkPriceGrossCt: 18.66, // Rabatt-Preis brutto inkl. 20 % USt.
-  baseFeeGrossMonth: 6.96, // 6,96 €/Monat
-  checkedAt: "2026-12-25",
-  note: "100 % Naturstrom; Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh).",
-  url: "https://www.energie-graz.at/"
-},
-{
-  provider: "Energie Graz",
-  tariff: "Graz Strom Flex",
-  category: "floater", // Floater & Spot (separat)
-  region: "Graz",
-  binding: "Keine Bindung (14 Tage Kündigungsfrist)",
-  marketIndication: "38,3920 ct/kWh (Dez. 2026)",
-  baseFeeLabel: "4,20 €/Monat (50,40 €/Jahr brutto)",
-  checkedAt: "2026-12-25",
-  note: "Monatlich EPEX SPOT (VP_M = Ø_M-1 * 1,16 + 1,6933 ct/kWh exkl. USt.); keine Obergrenze; nicht mit EEG/BEG kombinierbar.",
-  url: "https://www.energie-graz.at/grazstromflex_preisinfo"
-},
-{
-  provider: "Energie Graz",
-  tariff: "Graz Strom Smart Flex",
-  category: "floater",
-  region: "Graz",
-  binding: "Keine Bindung",
-  marketIndication: "Viertelstündlich (Smart Meter)",
-  baseFeeLabel: "4,20 €/Monat",
-  checkedAt: "2026-12-25",
-  note: "Dynamischer Börsentarif nur für Kund:innen mit Smart Meter.",
-  url: "https://www.energie-graz.at/"
-}
-        {
           id: 'aae_eeg',
           provider: 'AAE Naturstrom',
           tariff: 'Energiegemeinschaft',
@@ -442,15 +378,6 @@
           url: 'https://www.aae.at',
           verifiedOn: '24.12.2026'
         }
-      ];
-
-      const FLOATER_ITEMS = [
-        { id: 'egraz_flex', provider: 'Energie Graz', tariff: 'Graz Strom Privat Flex', priceText: 'Variabler Floater', baseFeeText: 'lt. Preisblatt', note: 'Kein Fixpreis; reagiert auf Marktbewegungen.', url: 'https://www.energie-graz.at' },
-        { id: 'estmk_floater', provider: 'Energie Steiermark', tariff: 'Floater', priceText: 'Variabler Tarif', baseFeeText: 'lt. Preisblatt', note: 'Im Winter potenziell deutlich über Fixtarifen.', url: 'https://www.e-steiermark.com/privat/produkte/strom' },
-        { id: 'estmk_kombi_5050', provider: 'Energie Steiermark', tariff: 'Kombi 50/50 (Hinweis)', priceText: '50 % Fix / 50 % Börse', baseFeeText: 'lt. Preisblatt', note: 'Mischmodell – nicht 1:1 mit reinen Fixtarifen vergleichbar.', url: 'https://www.e-steiermark.com/privat/produkte/strom' },
-        { id: 'ewsigl_flex', provider: 'E-Werk Sigl', tariff: 'E-WERK SIGL Flex', priceText: 'Variabel / Marktgekoppelt', baseFeeText: 'lt. Preisblatt', note: 'Regionaler Anbieter (Raum Deutschlandsberg) – Konditionen direkt prüfen.', url: 'https://www.ewerksigl.at' },
-        { id: 'aae_spot', provider: 'AAE Naturstrom', tariff: 'Spot viertelstündlich', priceText: 'Ø 32,90 ct/kWh (Nov. 2026)', baseFeeText: '5,76 €/Monat brutto', note: 'Nur mit aktiver Laststeuerung (PV, Speicher, E-Auto) sinnvoll.', url: 'https://www.aae.at' },
-        { id: 'aae_flex', provider: 'AAE Naturstrom', tariff: 'Monatlich flexibel', priceText: '42,17 ct/kWh (Dez. 2026)', baseFeeText: '4,80 €/Monat brutto', note: 'Starke Winterspitzen möglich; nicht 1:1 mit Fixtarifen vergleichbar.', url: 'https://www.aae.at' }
       ];
 
       const state = {
@@ -484,18 +411,14 @@
 
       const tabFixBtn = document.getElementById('tabFixBtn');
       const tabEegBtn = document.getElementById('tabEegBtn');
-      const tabFloaterBtn = document.getElementById('tabFloaterBtn');
       const panelFix = document.getElementById('panelFix');
       const panelEeg = document.getElementById('panelEeg');
-      const panelFloater = document.getElementById('panelFloater');
 
       const fixEmptyBox = document.getElementById('fixEmptyBox');
       const fixGrid = document.getElementById('fixGrid');
       const eegGrid = document.getElementById('eegGrid');
-      const floaterGrid = document.getElementById('floaterGrid');
       const fixCount = document.getElementById('fixCount');
       const eegCount = document.getElementById('eegCount');
-      const floaterCount = document.getElementById('floaterCount');
 
       const expertPanel = document.getElementById('expertPanel');
       const seasonSvgWrap = document.getElementById('seasonSvgWrap');
@@ -600,7 +523,7 @@
           rank += 1;
           const cost = annualCost(t);
           const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '24.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '25.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
         renderSeasonSvg();
       }
@@ -655,14 +578,7 @@
           const serviceLine = e.serviceCt > 0
             ? '<div class="detail-row"><span>Servicekomponente</span><strong>' + fmtCt(e.serviceCt) + '</strong></div>'
             : '';
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '24.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
-        }).join('');
-      }
-
-      function renderFloaters() {
-        floaterCount.textContent = String(FLOATER_ITEMS.length);
-        floaterGrid.innerHTML = FLOATER_ITEMS.map(function (f) {
-          return '<article class="tariff-card floater-card"><div><div class="card-top"><div><div class="provider-name">' + f.provider + '</div><div class="tariff-title">' + f.tariff + '</div></div><span class="badge badge-warn">Floater / Spot</span></div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Marktindikation</span><span class="annual-value" style="font-size:1.05rem;">' + f.priceText + '</span></div><div class="detail-row"><span>Grundpreis</span><strong>' + f.baseFeeText + '</strong></div></div><div class="card-note">' + f.note + '</div><div class="card-footer"><span class="region-tag">Nicht 1:1 vergleichbar</span><a class="btn-link btn-link-outline" href="' + f.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '25.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
       }
 
@@ -670,10 +586,8 @@
         state.activeTab = tab;
         tabFixBtn.classList.toggle('active', tab === 'fix');
         tabEegBtn.classList.toggle('active', tab === 'eeg');
-        tabFloaterBtn.classList.toggle('active', tab === 'floater');
         panelFix.classList.toggle('hidden', tab !== 'fix');
         panelEeg.classList.toggle('hidden', tab !== 'eeg');
-        panelFloater.classList.toggle('hidden', tab !== 'floater');
       }
 
       consumptionInput.addEventListener('input', function () {
@@ -720,7 +634,6 @@
       comboEegSelect.addEventListener('change', function () { state.comboEegId = comboEegSelect.value; renderEeg(); });
       tabFixBtn.addEventListener('click', function () { setTab('fix'); });
       tabEegBtn.addEventListener('click', function () { setTab('eeg'); });
-      tabFloaterBtn.addEventListener('click', function () { setTab('floater'); });
 
       const mailDraftLink = document.getElementById('mailDraftLink');
       const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -744,7 +657,6 @@
       populateComboSelects();
       renderFix();
       renderEeg();
-      renderFloaters();
       setTab('fix');
     });
   </script>
