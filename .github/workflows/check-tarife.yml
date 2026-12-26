@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -11,31 +16,90 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - id: check
+        run: |
           python3 - <<'PY'
-          import json, sys
+          import json, sys, urllib.request, urllib.error
+          from datetime import datetime
           from pathlib import Path
 
           data = json.loads(Path("data/tarife.json").read_text(encoding="utf-8"))
-          errors = []
+          hard_errors = []
+          warnings = []
+
           if not data.get("stand"):
-              errors.append("Fehlendes Feld: stand")
+              hard_errors.append("Fehlendes Feld: stand")
+
+          seen_urls = set()
           for kind in ("fix_tariffs", "eeg_items"):
-              seen = set()
+              seen_ids = set()
               for t in data.get(kind, []):
                   tid = t.get("id")
-                  if not tid or tid in seen:
-                      errors.append(f"{kind}: doppelte/fehlende id ({tid})")
-                  seen.add(tid)
-                  if not str(t.get("url", "")).startswith("https://"):
-                      errors.append(f"{kind}/{tid}: ungültige url")
+                  if not tid or tid in seen_ids:
+                      hard_errors.append(f"{kind}: doppelte/fehlende id ({tid})")
+                  seen_ids.add(tid)
+
+                  url = str(t.get("url", ""))
+                  if not url.startswith("https://"):
+                      hard_errors.append(f"{kind}/{tid}: ungültige url ({url})")
+                  else:
+                      seen_urls.add((kind, tid, url))
+
                   ct = t.get("energyCt")
                   if not isinstance(ct, (int, float)) or not (2 <= ct <= 60):
-                      errors.append(f"{kind}/{tid}: unplausibler energyCt ({ct})")
+                      hard_errors.append(f"{kind}/{tid}: unplausibler energyCt ({ct})")
                   if not t.get("grids"):
-                      errors.append(f"{kind}/{tid}: grids leer")
-          if errors:
-              print("\n".join(errors))
+                      hard_errors.append(f"{kind}/{tid}: grids leer")
+
+                  v = t.get("verifiedOn")
+                  if isinstance(v, str):
+                      try:
+                          dt = datetime.strptime(v.strip(), "%d.%m.%Y")
+                          age = (datetime.now() - dt).days
+                          if age > 30:
+                              warnings.append(f"Veraltet ({age}d): {kind}/{tid} ({v})")
+                      except ValueError:
+                          warnings.append(f"Datumsformat prüfen: {kind}/{tid} ({v})")
+
+          for kind, tid, url in sorted(seen_urls):
+              req = urllib.request.Request(url, headers={"User-Agent": "RegionalStromAT-Check/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=12) as resp:
+                      if resp.status >= 400:
+                          warnings.append(f"HTTP {resp.status}: {kind}/{tid} -> {url}")
+              except urllib.error.HTTPError as e:
+                  if e.code not in (403, 429):
+                      warnings.append(f"HTTP {e.code}: {kind}/{tid} -> {url}")
+              except Exception as e:
+                  warnings.append(f"Erreichbarkeit ({type(e).__name__}): {kind}/{tid} -> {url}")
+
+          report_path = Path("check-report.md")
+          lines = []
+          if hard_errors:
+              lines.append("## Fehler (Build schlägt fehl)")
+              lines.extend(f"- {x}" for x in hard_errors)
+          if warnings:
+              lines.append("## Hinweise / Prüfbedarf")
+              lines.extend(f"- {x}" for x in warnings)
+          report_path.write_text("\n".join(lines), encoding="utf-8")
+
+          print(f"OK: {len(data.get('fix_tariffs', []))} Fix, {len(data.get('eeg_items', []))} EEG | Warnungen: {len(warnings)}")
+          if hard_errors:
               sys.exit(1)
-          print(f"OK: {len(data.get('fix_tariffs', []))} Fix, {len(data.get('eeg_items', []))} EEG")
           PY
+      - name: Create or update issue on warnings
+        if: always() && hashFiles('check-report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          BODY=$(cat check-report.md)
+          if [ -z "$BODY" ]; then exit 0; fi
+          TITLE="Tarif-Check: Hinweise / Prüfbedarf"
+          EXISTING=$(gh issue list -R "$REPO" --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" -R "$REPO" --body "$BODY"
+          else
+            gh issue create -R "$REPO" --title "$TITLE" --body "$BODY"
+          fi
+
