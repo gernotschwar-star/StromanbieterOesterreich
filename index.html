@@ -203,7 +203,7 @@
           <div class="region-buttons" role="group" aria-label="Regions-Fokus">
             <button type="button" class="btn-region active" data-region="Alle">Alle</button>
             <button type="button" class="btn-region" data-region="Graz">Graz</button>
-            <button type="button" class="btn-region" data-region="Steiermark-weit">Steiermark-weit</button>
+            <button type="button" class="btn-region" data-region="Steiermark">Steiermark</button>
           </div>
           <div class="hint-text">Filtert regionale Tarife und hält überregionale Angebote sichtbar.</div>
         </div>
@@ -349,17 +349,17 @@
 
       const FIX_TARIFFS = [
         { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, region: 'Graz', grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark-weit', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Klassik', energyCt: 19.80, discountCtYear1: 17.28, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', 'mit Rabatt 17,28 ct'], note: 'Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
         { id: 'energie_graz_natur', provider: 'Energie Graz', tariff: 'Graz Naturstrom', energyCt: 21.18, discountCtYear1: 18.66, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', '100 % Naturstrom'], note: 'Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
         { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark-weit', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark-weit', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark-weit', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' }
+        { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' }
       ];
 
       const EEG_ITEMS = [
@@ -371,7 +371,7 @@
           serviceCt: 1.20,
           entryFeeYear1: 30.00,
           baseFeeMonth: 0.00,
-          region: 'Steiermark-weit',
+          region: 'Steiermark',
           grids: ['ALL', 'AT_OTHER', '8054', '8051', '8650', '8605'],
           badges: ['Teildeckung', '30 € einmalig', '1,20 ct Service'],
           note: '9,00 ct/kWh Richtwert, 1,20 ct/kWh Servicekomponente, 30,00 € einmalige Einschreibgebühr (Jahr 1).',
@@ -386,7 +386,7 @@
           serviceCt: 0.00,
           entryFeeYear1: 0.00,
           baseFeeMonth: 2.50,
-          region: 'Steiermark-weit',
+          region: 'Steiermark',
           grids: ['ALL', 'AT_OTHER', '8054', '8051', '8650', '8605'],
           badges: ['Community-Marktplatz', 'Reststrom nötig'],
           note: 'Variabler Community-Richtwert (~9,26 ct/kWh, 2,50 €/Monat).',
@@ -401,7 +401,7 @@
           serviceCt: 0.00,
           entryFeeYear1: 0.00,
           baseFeeMonth: 8.88,
-          region: 'Steiermark-weit',
+          region: 'Steiermark',
           grids: ['ALL', 'AT_OTHER', '8054', '8051'],
           badges: ['12 Mon. Bindung', 'Grundpreis beachten'],
           note: 'Tarif für Teilnehmer:innen an Energiegemeinschaften.',
@@ -482,7 +482,7 @@
         if (state.plzStatus === 'incomplete') return [];
         return FIX_TARIFFS.filter(function (t) {
           if (state.region === 'Graz' && t.region !== 'Graz' && t.region !== 'Alle') return false;
-          if (state.region === 'Steiermark-weit' && t.region === 'Graz') return false;
+          if (state.region === 'Steiermark' && t.region === 'Graz') return false;
           if (state.plzStatus === 'empty') return true;
           return t.grids.includes('ALL') || t.grids.includes(state.gridCode);
         });
