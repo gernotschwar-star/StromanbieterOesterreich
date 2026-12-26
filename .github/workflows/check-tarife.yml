@@ -1,0 +1,41 @@
+name: Check Tarife
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 - <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          data = json.loads(Path("data/tarife.json").read_text(encoding="utf-8"))
+          errors = []
+          if not data.get("stand"):
+              errors.append("Fehlendes Feld: stand")
+          for kind in ("fix_tariffs", "eeg_items"):
+              seen = set()
+              for t in data.get(kind, []):
+                  tid = t.get("id")
+                  if not tid or tid in seen:
+                      errors.append(f"{kind}: doppelte/fehlende id ({tid})")
+                  seen.add(tid)
+                  if not str(t.get("url", "")).startswith("https://"):
+                      errors.append(f"{kind}/{tid}: ungültige url")
+                  ct = t.get("energyCt")
+                  if not isinstance(ct, (int, float)) or not (2 <= ct <= 60):
+                      errors.append(f"{kind}/{tid}: unplausibler energyCt ({ct})")
+                  if not t.get("grids"):
+                      errors.append(f"{kind}/{tid}: grids leer")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"OK: {len(data.get('fix_tariffs', []))} Fix, {len(data.get('eeg_items', []))} EEG")
+          PY
