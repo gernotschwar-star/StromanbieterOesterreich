@@ -4,13 +4,16 @@ Transparenter, werbefreier Strom- und Tarifvergleich für Österreich mit Fokus 
 
 ## Grundsätze
 - **Brutto-Energiepreis:** Alle Tarifwerte beziehen sich auf den reinen Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern & Abgaben).
-- **Saubere Trennung:** Fixtarife mit Preisgarantie, Energiegemeinschaften (inkl. Reststrom-Logik) und Floater/Spot werden nicht vermischt.
+- **Fokus auf Fixtarife & Energiegemeinschaften:** Variable Tarife, Floater und Spotmarkt-Produkte werden aufgrund des Preis- und Winterrisikos bewusst nicht mehr gelistet.
 - **Keine Werbebriefe:** Angebote ohne belastbare Cent-/Preisblattangabe werden nicht bewertet.
 - **Stand & Vormerkungen:** Stichtage und Gültigkeiten werden direkt ausgewiesen.
 
-## Dateien & Seiten
+## Seiten & Dateien
 - Rechner: https://strom-at.fyi/ (`index.html`)
+- Methodik: https://strom-at.fyi/methodik.html (`methodik.html`)
 - Preisblätter & Changelog: https://strom-at.fyi/quellen.html (`quellen.html`)
+- FAQ: https://strom-at.fyi/faq.html (`faq.html`)
+- Kontakt: https://strom-at.fyi/kontakt.html (`kontakt.html`)
 - Sitemap: https://strom-at.fyi/sitemap.xml (`sitemap.xml`)
 - Robots: https://strom-at.fyi/robots.txt (`robots.txt`)
 
