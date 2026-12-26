@@ -75,7 +75,7 @@
     .toggle-pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
     .card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; margin-bottom: 18px; }
-    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+    .filters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
     .filter-group label { display: block; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px; }
     input[type="text"], select { width: 100%; padding: 10px 12px; font-size: 0.95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); outline: none; }
     input[type="text"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
@@ -199,24 +199,7 @@
             <button type="button" class="btn-reset" id="plzResetBtn">Zurücksetzen</button>
           </div>
           <div class="grid-badge" id="gridBadge">Netzbetreiber: Alle Netze (ohne PLZ-Filter)</div>
-        </div>
-
-        <div class="filter-group">
-          <label for="regionSelect">Regions-Fokus (Bundesland)</label>
-          <select id="regionSelect">
-            <option value="Alle">Alle (Österreichweit)</option>
-            <option value="Graz">Graz (Stadt)</option>
-            <option value="Steiermark">Steiermark</option>
-            <option value="Wien">Wien</option>
-            <option value="Niederösterreich">Niederösterreich</option>
-            <option value="Oberösterreich">Oberösterreich</option>
-            <option value="Salzburg">Salzburg</option>
-            <option value="Tirol">Tirol</option>
-            <option value="Vorarlberg">Vorarlberg</option>
-            <option value="Kärnten">Kärnten</option>
-            <option value="Burgenland">Burgenland</option>
-          </select>
-          <div class="hint-text">Filtert regionale Tarife und hält überregionale Angebote sichtbar.</div>
+          <div class="hint-text">Filtert regionale Tarife automatisch nach Netzgebiet und hält bundesweite Angebote sichtbar.</div>
         </div>
 
         <div class="filter-group">
@@ -383,10 +366,10 @@
         { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ALL_GRIDS, badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-                { id: 'energie_ried_power26', provider: 'Energie Ried', tariff: 'Power+26', energyCt: 13.19, discountCtYear1: 13.19, baseFeeMonth: 1.92, region: 'Alle', grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.01.2027'], note: '10,99 ct/kWh netto (13,19 ct brutto), 1,92 €/Monat brutto; Preisgarantie & Bindung bis 31.01.2027.', url: 'https://www.energie-ried.at', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'burgenland_fix', provider: 'Burgenland Energie', tariff: 'Fixpreis (1 Jahr)', energyCt: 15.85, discountCtYear1: 15.06, baseFeeMonth: 6.23, region: 'Burgenland', grids: ['BGL', 'ALL'], badges: ['Landesversorger BGL', '12 Mon. Garantie', 'Smart Meter Rabatt'], note: '15,85 ct/kWh brutto (mit Smart-Meter-Rabatt 15,06 ct/kWh), 74,74 €/Jahr Grundpreis; 12 Monate Bindung.', url: 'https://www.burgenlandenergie.at/de/privat/oekostrom-tarifuebersicht/', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'wien_energie_optima', provider: 'Wien Energie', tariff: 'OPTIMA Entspannt plus', energyCt: 14.11, discountCtYear1: 14.11, baseFeeMonth: 5.28, region: 'Wien', grids: ['WIEN', 'ALL'], badges: ['Landesversorger Wien', '12 Mon. Garantie'], note: '14,11 ct/kWh brutto inkl. 20 % USt. & 7 % Gebrauchsabgabe Wien (mit Rabatt); 12 Monate Bindung.', url: 'https://www.wienenergie.at/angebot/', pdfOnly: false, verifiedOn: '26.12.2026' },
-        { id: 'evn_optima_garant', provider: 'EVN', tariff: 'Optima Garant Strom', energyCt: 24.43, discountCtYear1: 24.43, baseFeeMonth: 7.20, region: 'Niederösterreich', grids: ['NOE', 'ALL'], badges: ['Landesversorger NÖ', '12 Mon. Garantie'], note: '24,43 ct/kWh brutto (Preisblatt Okt. 2026), 86,40 €/Jahr Grundpreis; 12 Monate Preisgarantie & Bindung.', url: 'https://www.evn.at/home/strom/optimagarantstrom', pdfOnly: false, verifiedOn: '26.12.2026' }
+        { id: 'energie_ried_power26', provider: 'Energie Ried', tariff: 'Power+26', energyCt: 13.19, discountCtYear1: 13.19, baseFeeMonth: 1.92, region: 'Alle', grids: ALL_GRIDS, badges: ['Österreichweit', 'Garantie bis 31.01.2027'], note: '10,99 ct/kWh netto (13,19 ct brutto), 1,92 €/Monat brutto; Preisgarantie & Bindung bis 31.01.2027.', url: 'https://www.energie-ried.at', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'burgenland_fix', provider: 'Burgenland Energie', tariff: 'Fixpreis (1 Jahr)', energyCt: 15.85, discountCtYear1: 15.06, baseFeeMonth: 6.23, region: 'Burgenland', grids: ['BGL'], badges: ['Landesversorger BGL', '12 Mon. Garantie', 'Smart Meter Rabatt'], note: '15,85 ct/kWh brutto (mit Smart-Meter-Rabatt 15,06 ct/kWh), 74,74 €/Jahr Grundpreis; 12 Monate Bindung.', url: 'https://www.burgenlandenergie.at/de/privat/oekostrom-tarifuebersicht/', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'wien_energie_optima', provider: 'Wien Energie', tariff: 'OPTIMA Entspannt plus', energyCt: 14.11, discountCtYear1: 14.11, baseFeeMonth: 5.28, region: 'Wien', grids: ['WIEN'], badges: ['Landesversorger Wien', '12 Mon. Garantie'], note: '14,11 ct/kWh brutto inkl. 20 % USt. & 7 % Gebrauchsabgabe Wien (mit Rabatt); 12 Monate Bindung.', url: 'https://www.wienenergie.at/angebot/', pdfOnly: false, verifiedOn: '26.12.2026' },
+        { id: 'evn_optima_garant', provider: 'EVN', tariff: 'Optima Garant Strom', energyCt: 24.43, discountCtYear1: 24.43, baseFeeMonth: 7.20, region: 'Niederösterreich', grids: ['NOE'], badges: ['Landesversorger NÖ', '12 Mon. Garantie'], note: '24,43 ct/kWh brutto (Preisblatt Okt. 2026), 86,40 €/Jahr Grundpreis; 12 Monate Preisgarantie & Bindung.', url: 'https://www.evn.at/home/strom/optimagarantstrom', pdfOnly: false, verifiedOn: '26.12.2026' }
       ];
 
       const EEG_ITEMS = [
@@ -442,7 +425,6 @@
         gridCode: 'ALL',
         gridLabel: 'Alle Netze (ohne PLZ-Filter)',
         plzStatus: 'empty',
-        region: 'Alle',
         consumption: 3500,
         includeDiscount: false,
         expertMode: false,
@@ -461,7 +443,6 @@
       const plzInput = document.getElementById('plzInput');
       const plzResetBtn = document.getElementById('plzResetBtn');
       const profileChips = document.querySelectorAll('.chip-btn[data-profile]');
-      const regionSelect = document.getElementById('regionSelect');
       const gridBadge = document.getElementById('gridBadge');
       const summaryBadge = document.getElementById('summaryBadge');
       const benchmarkDiffText = document.getElementById('benchmarkDiffText');
@@ -507,15 +488,8 @@
 
       function getFilteredFix() {
         if (state.plzStatus === 'incomplete') return [];
+        if (state.plzStatus === 'empty') return FIX_TARIFFS;
         return FIX_TARIFFS.filter(function (t) {
-          if (state.region !== 'Alle') {
-            if (state.region === 'Graz') {
-              if (t.region !== 'Graz' && t.region !== 'Alle') return false;
-            } else if (t.region !== state.region && t.region !== 'Alle') {
-              return false;
-            }
-          }
-          if (state.plzStatus === 'empty') return true;
           return t.grids.includes('ALL') || t.grids.includes(state.gridCode);
         });
       }
@@ -674,10 +648,6 @@
       plzResetBtn.addEventListener('click', function () {
         updatePlzState('');
         renderFix(); renderEeg();
-      });
-      regionSelect.addEventListener('change', function () {
-        state.region = regionSelect.value;
-        renderFix();
       });
       profileChips.forEach(function (btn) {
         btn.addEventListener('click', function () {
