@@ -38,15 +38,17 @@
 
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 16px; }
 
-    header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
-    .header-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
-    .brand { flex: 1 1 380px; }
+        header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
+    .brand { flex: 1 1 560px; min-width: 0; }
     .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     .brand p { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
     .status-meta {
       margin-top: 8px;
       display: inline-block;
       width: fit-content;
+      max-width: 100%;
+      white-space: nowrap;
       padding: 3px 10px;
       border-radius: 999px;
       background: var(--primary-soft);
@@ -65,6 +67,11 @@
       font-weight: 700;
       text-decoration: none;
     }
+    .summer-tip a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .status-meta { white-space: normal; }
+    }
+
     .summer-tip a:hover { text-decoration: underline; }
 
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
