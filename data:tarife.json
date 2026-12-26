@@ -1,0 +1,21 @@
+{
+  "stand": "26.12.2026",
+  "fix_tariffs": [
+    {
+      "id": "kelag_klassik",
+      "provider": "Kelag",
+      "tariff": "Strom KLASSIK",
+      "energyCt": 15.0,
+      "discountCtYear1": 15.0,
+      "baseFeeMonth": 5.4,
+      "discountBaseFeeMonth": 5.4,
+      "grids": ["ALL", "STMK", "KTN"],
+      "badges": ["12 Mon. Garantie"],
+      "note": "Überregional verfügbar mit 12 Monaten Preisgarantie.",
+      "url": "https://www.kelag.at",
+      "pdfOnly": false,
+      "verifiedOn": "26.12.2026"
+    }
+  ],
+  "eeg_items": []
+}
