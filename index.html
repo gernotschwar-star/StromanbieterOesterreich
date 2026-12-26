@@ -376,6 +376,58 @@
           verifiedOn: '24.12.2026'
         },
         {
+  provider: "Energie Graz",
+  tariff: "Graz Strom Klassik",
+  category: "fix", // Fix & Preisgarantie
+  region: "Graz",
+  guaranteeMonths: 12, // ggf. an aktuelles Preisblatt anpassen
+  binding: "Keine Bindung",
+  workPriceGrossCt: 19.80, // regulär brutto inkl. 20 % USt.
+  promoWorkPriceGrossCt: 17.28, // Rabatt-Preis brutto inkl. 20 % USt.
+  baseFeeGrossMonth: 6.96, // 6,96 €/Monat
+  checkedAt: "2026-12-25",
+  note: "Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.",
+  url: "https://www.energie-graz.at/"
+},
+{
+  provider: "Energie Graz",
+  tariff: "Graz Naturstrom",
+  category: "fix",
+  region: "Graz",
+  guaranteeMonths: 12, // ggf. an aktuelles Preisblatt anpassen
+  binding: "Keine Bindung",
+  workPriceGrossCt: 21.18, // regulär brutto inkl. 20 % USt.
+  promoWorkPriceGrossCt: 18.66, // Rabatt-Preis brutto inkl. 20 % USt.
+  baseFeeGrossMonth: 6.96, // 6,96 €/Monat
+  checkedAt: "2026-12-25",
+  note: "100 % Naturstrom; Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh).",
+  url: "https://www.energie-graz.at/"
+},
+{
+  provider: "Energie Graz",
+  tariff: "Graz Strom Flex",
+  category: "floater", // Floater & Spot (separat)
+  region: "Graz",
+  binding: "Keine Bindung (14 Tage Kündigungsfrist)",
+  marketIndication: "38,3920 ct/kWh (Dez. 2026)",
+  baseFeeLabel: "4,20 €/Monat (50,40 €/Jahr brutto)",
+  checkedAt: "2026-12-25",
+  note: "Monatlich EPEX SPOT (VP_M = Ø_M-1 * 1,16 + 1,6933 ct/kWh exkl. USt.); keine Obergrenze; nicht mit EEG/BEG kombinierbar.",
+  url: "https://www.energie-graz.at/grazstromflex_preisinfo"
+},
+{
+  provider: "Energie Graz",
+  tariff: "Graz Strom Smart Flex",
+  category: "floater",
+  region: "Graz",
+  binding: "Keine Bindung",
+  marketIndication: "Viertelstündlich (Smart Meter)",
+  baseFeeLabel: "4,20 €/Monat",
+  checkedAt: "2026-12-25",
+  note: "Dynamischer Börsentarif nur für Kund:innen mit Smart Meter.",
+  url: "https://www.energie-graz.at/"
+}
+        {
           id: 'aae_eeg',
           provider: 'AAE Naturstrom',
           tariff: 'Energiegemeinschaft',
