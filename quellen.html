@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preisblätter & Changelog – RegionalStrom AT</title>
-  <meta name="description" content="Quellenregister, vorgemerkte Preisblätter, Ausschlüsse und Änderungsverlauf von RegionalStrom AT (strom-at.fyi).">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quellen &amp; Changelog – RegionalStrom AT</title>
+  <meta name="description" content="Berücksichtigte Preisblätter, Stichtage und Changelog von RegionalStrom AT (strom-at.fyi)." />
   <style>
-    :root { --primary: #0f766e; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
-    .container { max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); font-weight: 600; }
-    nav a { color: var(--primary); text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    h1 { color: var(--primary); margin: 0 0 0.5rem; font-size: 1.75rem; }
-    h2 { margin-top: 2rem; font-size: 1.25rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-top: 1rem; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
-    th, td { text-align: left; padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    .badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.8rem; background: #ccfbf1; color: #115e59; font-weight: 600; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    :root { --primary: #0f766e; --primary-soft: #e6fffa; --primary-border: #99f6e4; --bg: #f4f6f8; --card: #ffffff; --text: #1a202c; --muted: #4a5568; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 14px 16px 3rem; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 0.92rem; margin-bottom: 1.5rem; }
+    nav a { color: var(--primary); text-decoration: none; padding: 6px 12px; border-radius: 8px; }
+    nav a.active { color: #ffffff; background: var(--primary); }
+    h1 { color: var(--primary); margin: 0 0 0.4rem; font-size: 1.75rem; }
+    h2 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); white-space: nowrap; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -28,13 +30,13 @@
     <nav>
       <a href="index.html">Rechner</a>
       <a href="methodik.html">Methodik</a>
-      <a href="quellen.html">Quellen &amp; Changelog</a>
+      <a href="quellen.html" class="active">Quellen &amp; Changelog</a>
       <a href="faq.html">FAQ</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
 
     <h1>Preisblätter &amp; Changelog</h1>
-    <p class="muted">Stand: 24.12.2026 · Alle Preise sind reine Energiepreise brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).</p>
+    <p class="muted">Stand: 26.12.2026 · Alle Preise sind reine Energiepreise brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).</p>
 
     <h2>Berücksichtigte &amp; vorgemerkte Preisblätter (Auswahl)</h2>
     <div class="card">
@@ -49,9 +51,17 @@
         </thead>
         <tbody>
           <tr>
-  <td>25.12.2026</td>
-  <td>Energie Graz ergänzt/geprüft: Graz Strom Klassik, Graz Naturstrom, Graz Strom Flex (inkl. Formel-Hinweis LP-Faktor 1,16 &amp; Abwicklungsgebühr 1,6933 ct/kWh exkl. USt., Dez. 2026: 38,3920 ct/kWh) sowie Graz Strom Smart Flex.</td>
-</tr>
+            <td><strong>Energie Graz</strong> – Graz Strom Klassik</td>
+            <td><span class="badge">Aktiv</span></td>
+            <td>Dez. 2026</td>
+            <td>19,80 ct/kWh regulär · 17,28 ct/kWh inkl. Rabatt · 6,96 €/Monat</td>
+          </tr>
+          <tr>
+            <td><strong>Energie Graz</strong> – Graz Naturstrom</td>
+            <td><span class="badge">Aktiv</span></td>
+            <td>Dez. 2026</td>
+            <td>21,18 ct/kWh regulär · 18,66 ct/kWh inkl. Rabatt · 6,96 €/Monat</td>
+          </tr>
           <tr>
             <td><strong>E-Werk Kindberg</strong> – MeinStrom 11/25</td>
             <td><span class="badge">Vorgemerkt</span></td>
@@ -72,7 +82,7 @@
           </tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-bottom:0;">Hinweis: Rückgewinnungs- und Werbebriefe ohne belastbare Cent-Angabe werden bewusst nicht bewertet.</p>
+      <p class="muted" style="margin-top: 0.9rem;">Hinweis: Variable Tarife / Spotmarkt-Produkte sowie Rückgewinnungs- und Werbebriefe ohne belastbare Cent-Angabe werden bewusst nicht gelistet.</p>
     </div>
 
     <h2>Changelog</h2>
@@ -80,28 +90,29 @@
       <table>
         <thead>
           <tr>
-            <th>Datum</th>
+            <th style="width: 120px;">Datum</th>
             <th>Änderung</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>24.12.2026</td>
-            <td>Kontaktbereich für Ideen, Preisblatt-Updates &amp; Firmenanfragen ergänzt (<code>info@strom-at.fyi</code>).</td>
+            <td>26.12.2026</td>
+            <td>Variable Tarife / Floater &amp; Spotmarkt entfernt; ausführliche Begründung inkl. Winter-Rechenbeispiel 2026 in <code>index.html</code> und <code>methodik.html</code> ergänzt.</td>
+          </tr>
+          <tr>
+            <td>25.12.2026</td>
+            <td>Energie Graz Fixtarife aktualisiert: Graz Strom Klassik (19,80 / 17,28 ct/kWh, 6,96 €/Monat) und Graz Naturstrom (21,18 / 18,66 ct/kWh, 6,96 €/Monat).</td>
           </tr>
           <tr>
             <td>24.12.2026</td>
-            <td>Stand aktualisiert inkl. vorgemerktem EWK-Preisblatt ab 01.01.2027 und getrennter Darstellung für Fix, Energiegemeinschaften und Floater/Spot.</td>
+            <td>Kontaktbereich für Ideen, Preisblatt-Updates &amp; Firmenanfragen ergänzt (<code>info@strom-at.fyi</code>).</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Fehlt ein Preisblatt?</h2>
-    <p>Bitte mit offizieller Quelle (PDF oder Direktlink) und Gültigkeitsdatum an <a href="mailto:info@strom-at.fyi">info@strom-at.fyi</a> senden.</p>
-
     <footer>
-      RegionalStrom AT (Stand: 24.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt.
+      RegionalStrom AT (strom-at.fyi) – Korrekturen und Preisblätter an <a href="mailto:info@strom-at.fyi" style="color:var(--primary);">info@strom-at.fyi</a>.
     </footer>
   </div>
 </body>
