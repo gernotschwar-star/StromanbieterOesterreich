@@ -39,21 +39,33 @@
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 16px; }
 
     header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
-    .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
+    .header-inner { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
+    .brand { flex: 1 1 380px; }
     .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
     .brand p { font-size: 0.9rem; color: var(--text-muted); margin-top: 2px; }
-   .status-meta {
-  margin-top: 6px;
-  display: block;
-  width: fit-content;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  border: 1px solid var(--primary-border);
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 700;
-}
+    .status-meta {
+      margin-top: 8px;
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .summer-tip {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .summer-tip a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .summer-tip a:hover { text-decoration: underline; }
 
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
@@ -161,8 +173,12 @@
       <div class="brand">
         <h1>RegionalStrom AT – Ehrlich ohne Werbebudget</h1>
         <p>Transparenter Stromvergleich (brutto inkl. 20 % USt., Differenz in €/Jahr)</p>
+        <div class="status-meta">Stand: 26.12.2026 · Nur Fixtarife &amp; Energiegemeinschaften (ohne variable Tarife)</div>
+        <p class="summer-tip">
+          Tipp: Tarifwechsel sind im Sommer (ca. April–August) meist am günstigsten –
+          <a href="methodik.html#no-variable-tariffs">zur Begründung →</a>
+        </p>
       </div>
-      <div class="status-meta">Stand: 26.12.2026 · Nur Fixtarife &amp; Energiegemeinschaften (ohne variable Tarife)</div>
       <div class="header-controls">
         <label class="consumption-box" for="consumptionInput">
           <span>Verbrauch</span>
@@ -247,7 +263,8 @@
           <strong>Variable Tarife (Floater / Spot) sowie Werbebriefe ohne Cent-Angabe</strong> werden bewusst nicht geführt.
         </p>
       </div>
-            <section class="card" id="no-variable-tariffs" style="margin-top: 20px; border-left: 5px solid var(--warn-border);">
+
+      <section class="card" id="no-variable-tariffs" style="margin-top: 20px; border-left: 5px solid var(--warn-border);">
         <h2 style="font-size: 1.12rem; color: var(--primary); margin-bottom: 10px;">
           Warum wir keine variablen und Spotmarkt-Tarife mehr listen
         </h2>
@@ -319,7 +336,7 @@
   </main>
 
   <footer>
-    RegionalStrom AT (Stand: 25.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).
+    RegionalStrom AT (Stand: 26.12.2026) – Alle Angaben ohne Gewähr, reiner Energiepreis brutto inkl. 20 % USt. (ohne Netzentgelte, Steuern &amp; Abgaben).
   </footer>
 
   <script>
@@ -548,7 +565,7 @@
           rank += 1;
           const cost = annualCost(t);
           const effCt = state.includeDiscount ? t.discountCtYear1 : t.energyCt;
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '25.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + t.provider + '</div><div class="tariff-title">' + t.tariff + '</div></div><span class="rank-badge">#' + rank + '</span></div><div class="badges">' + t.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Jahreskosten</span><span class="annual-value">' + fmtEuro(cost) + '</span></div><div class="detail-row"><span>Diff. zum Schnitt</span><strong class="' + (cost - avgCost <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(cost - avgCost) + '</strong></div><div class="detail-row"><span>Arbeitspreis</span><strong>' + fmtCt(effCt) + '</strong></div><div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(t.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + t.note + '</div><div class="verified-line">Geprüft am: ' + (t.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + t.region + '</span><a class="btn-link btn-link-outline" href="' + t.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
         renderSeasonSvg();
       }
@@ -603,7 +620,7 @@
           const serviceLine = e.serviceCt > 0
             ? '<div class="detail-row"><span>Servicekomponente</span><strong>' + fmtCt(e.serviceCt) + '</strong></div>'
             : '';
-          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '25.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
+          return '<article class="tariff-card"><div><div class="card-top"><div><div class="provider-name">' + e.provider + '</div><div class="tariff-title">' + e.tariff + '</div></div><span class="rank-badge">EEG</span></div><div class="badges">' + e.badges.map(function (b) { return '<span class="badge badge-primary">' + b + '</span>'; }).join('') + '</div></div><div class="price-block"><div class="annual-row"><span class="annual-label">Kombi / Jahr</span><span class="annual-value">' + fmtEuro(estCombo) + '</span></div><div class="detail-row"><span>Diff. zu Fix allein</span><strong class="' + (estDiff <= 0 ? 'diff-neg' : 'diff-pos') + '">' + fmtDeltaEuro(estDiff) + '</strong></div><div class="detail-row"><span>Richtwert</span><strong>' + fmtCt(e.energyCt) + '</strong></div>' + serviceLine + entryLine + '<div class="detail-row"><span>Grundpreis</span><strong>' + fmtEuro(e.baseFeeMonth) + ' / Monat</strong></div></div><div class="card-note">' + e.note + '</div><div class="verified-line">Geprüft am: ' + (e.verifiedOn || '26.12.2026') + '</div><div class="card-footer"><span class="region-tag">' + e.region + '</span><a class="btn-link btn-link-outline" href="' + e.url + '" target="_blank" rel="noopener noreferrer">Website ↗</a></div></article>';
         }).join('');
       }
 
