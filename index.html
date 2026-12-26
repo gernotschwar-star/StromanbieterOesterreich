@@ -38,7 +38,7 @@
 
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 16px; }
 
-        header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
+    header { background-color: var(--surface); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow); }
     .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 16px; max-width: 1140px; margin: 0 auto; }
     .brand { flex: 1 1 560px; min-width: 0; }
     .brand h1 { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.02em; }
@@ -57,22 +57,12 @@
       font-size: 0.8rem;
       font-weight: 700;
     }
-    .summer-tip {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-    .summer-tip a {
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
-    }
+    .summer-tip { font-size: 0.84rem; color: var(--text-muted); margin-top: 6px; }
+    .summer-tip a { color: var(--primary); font-weight: 700; text-decoration: none; }
     .summer-tip a:hover { text-decoration: underline; }
     @media (max-width: 640px) {
       .status-meta { white-space: normal; }
     }
-
-    .summer-tip a:hover { text-decoration: underline; }
 
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
@@ -96,11 +86,6 @@
     .btn-reset:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .chip-btn { padding: 6px 11px; font-size: 0.82rem; font-weight: 700; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; transition: all 0.15s ease; }
     .chip-btn:hover, .chip-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-
-    .region-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .btn-region { flex: 1 1 auto; padding: 9px 12px; font-size: 0.88rem; font-weight: 700; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; transition: all 0.15s ease; }
-    .btn-region:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-region.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
 
     .grid-badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; border-radius: 8px; background: #f0fdfa; border: 1px solid var(--primary-border); color: var(--primary); font-size: 0.82rem; font-weight: 700; }
     .grid-badge.invalid { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
@@ -217,12 +202,20 @@
         </div>
 
         <div class="filter-group">
-          <label>Regions-Fokus</label>
-          <div class="region-buttons" role="group" aria-label="Regions-Fokus">
-            <button type="button" class="btn-region active" data-region="Alle">Alle</button>
-            <button type="button" class="btn-region" data-region="Graz">Graz</button>
-            <button type="button" class="btn-region" data-region="Steiermark">Steiermark</button>
-          </div>
+          <label for="regionSelect">Regions-Fokus (Bundesland)</label>
+          <select id="regionSelect">
+            <option value="Alle">Alle (Österreichweit)</option>
+            <option value="Graz">Graz (Stadt)</option>
+            <option value="Steiermark">Steiermark</option>
+            <option value="Wien">Wien</option>
+            <option value="Niederösterreich">Niederösterreich</option>
+            <option value="Oberösterreich">Oberösterreich</option>
+            <option value="Salzburg">Salzburg</option>
+            <option value="Tirol">Tirol</option>
+            <option value="Vorarlberg">Vorarlberg</option>
+            <option value="Kärnten">Kärnten</option>
+            <option value="Burgenland">Burgenland</option>
+          </select>
           <div class="hint-text">Filtert regionale Tarife und hält überregionale Angebote sichtbar.</div>
         </div>
 
@@ -358,25 +351,36 @@
 
       function resolvePlz(clean) {
         if (!clean) return { status: 'empty', code: 'ALL', label: 'Alle Netze (ohne PLZ-Filter)' };
-        if (!/^\d{4}$/.test(clean)) return { status: 'incomplete', code: 'NONE', label: 'Bitte 4-stellige PLZ eingeben (z. B. 8020, 8051, 8650, 8605)' };
+        if (!/^\d{4}$/.test(clean)) return { status: 'incomplete', code: 'NONE', label: 'Bitte 4-stellige PLZ eingeben (z. B. 8020, 1010, 4020)' };
         if (clean === '8051') return { status: 'valid', code: '8051', label: 'E-Werk Gösting (EWG)' };
         if (clean.startsWith('80')) return { status: 'valid', code: '8054', label: 'Stromnetz Graz' };
         if (clean === '8650') return { status: 'valid', code: '8650', label: 'Netz Mürztal / Kindberg' };
         if (clean === '8605') return { status: 'valid', code: '8605', label: 'Netz Kapfenberg' };
+        const first = clean[0];
+        if (first === '1') return { status: 'valid', code: 'WIEN', label: 'Wien (PLZ ' + clean + ')' };
+        if (first === '2' || first === '3') return { status: 'valid', code: 'NOE', label: 'Niederösterreich (PLZ ' + clean + ')' };
+        if (first === '4') return { status: 'valid', code: 'OOE', label: 'Oberösterreich (PLZ ' + clean + ')' };
+        if (first === '5') return { status: 'valid', code: 'SBG', label: 'Salzburg (PLZ ' + clean + ')' };
+        if (first === '6') return { status: 'valid', code: 'TIR_VBG', label: 'Tirol / Vorarlberg (PLZ ' + clean + ')' };
+        if (first === '7') return { status: 'valid', code: 'BGL', label: 'Burgenland (PLZ ' + clean + ')' };
+        if (first === '8') return { status: 'valid', code: 'STMK', label: 'Steiermark (PLZ ' + clean + ')' };
+        if (first === '9') return { status: 'valid', code: 'KTN', label: 'Kärnten (PLZ ' + clean + ')' };
         return { status: 'valid', code: 'AT_OTHER', label: 'Netzgebiet PLZ ' + clean + ' (überregional)' };
       }
 
+      const ALL_GRIDS = ['ALL', 'AT_OTHER', '8054', '8650', '8605', 'WIEN', 'NOE', 'OOE', 'SBG', 'TIR_VBG', 'BGL', 'STMK', 'KTN'];
+
       const FIX_TARIFFS = [
         { id: 'ewg_franz', provider: 'E-Werk Gösting (EWG)', tariff: 'Franz Regional 2.5', energyCt: 15.48, discountCtYear1: 15.48, baseFeeMonth: 5.80, region: 'Graz', grids: ['8051'], badges: ['Regionales E-Werk', 'Netz 8051'], note: 'Nur im Netzgebiet E-Werk Gösting (8051).', url: 'https://www.ewg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'aae_umweltzeichen', provider: 'AAE Naturstrom', tariff: 'Umweltzeichen Fix', energyCt: 12.96, discountCtYear1: 12.96, baseFeeMonth: 5.40, region: 'Steiermark', grids: ALL_GRIDS, badges: ['ab-Preis', '12 Mon. Garantie'], note: '100 % Naturstrom aus Österreich; Bedingungen lt. Preisblatt prüfen.', url: 'https://www.aae.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'energie_graz_klassik', provider: 'Energie Graz', tariff: 'Graz Strom Klassik', energyCt: 19.80, discountCtYear1: 17.28, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', 'mit Rabatt 17,28 ct'], note: 'Fixpreis (regulär 19,80 ct/kWh, mit Rabatt 17,28 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
         { id: 'energie_graz_natur', provider: 'Energie Graz', tariff: 'Graz Naturstrom', energyCt: 21.18, discountCtYear1: 18.66, baseFeeMonth: 6.96, region: 'Graz', grids: ['8054'], badges: ['Stadtwerk Graz', 'Netz 8054', '100 % Naturstrom'], note: 'Fixpreis (regulär 21,18 ct/kWh, mit Rabatt 18,66 ct/kWh); keine Bindung.', url: 'https://www.energie-graz.at', pdfOnly: false, verifiedOn: '25.12.2026' },
-        { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
-        { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ['ALL', 'AT_OTHER', '8054', '8650', '8605'], badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'kelag_klassik', provider: 'Kelag', tariff: 'Strom KLASSIK', energyCt: 15.00, discountCtYear1: 15.00, baseFeeMonth: 5.40, region: 'Alle', grids: ALL_GRIDS, badges: ['12 Mon. Garantie'], note: 'Überregional verfügbar mit 12 Monaten Preisgarantie.', url: 'https://www.kelag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'wels_fix26', provider: 'Wels Strom', tariff: 'Ökostrom Fix 26', energyCt: 15.96, discountCtYear1: 15.96, baseFeeMonth: 4.96, region: 'Alle', grids: ALL_GRIDS, badges: ['Niedriger Grundpreis'], note: 'Fixtarif mit niedrigem Grundpreis von 4,96 €/Monat brutto.', url: 'https://www.eww.at/privat/strom/strompreise', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'estmk_fix', provider: 'Energie Steiermark', tariff: 'SteirerStrom Fix', energyCt: 17.88, discountCtYear1: 14.34, baseFeeMonth: 6.24, region: 'Steiermark', grids: ALL_GRIDS, badges: ['Landesversorger', '1. Jahr -3,54 ct'], note: 'Regulär 17,88 ct/kWh; im 1. Jahr rabattiert effektiv 14,34 ct/kWh.', url: 'https://www.e-steiermark.com/privat/produkte/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'verbund_vstrom', provider: 'Verbund', tariff: 'V-Strom ÖSTERREICH', energyCt: 19.20, discountCtYear1: 15.60, baseFeeMonth: 5.99, region: 'Alle', grids: ALL_GRIDS, badges: ['Großversorger', '1. Jahr -3,60 ct'], note: 'Regulär 19,20 ct/kWh, im 1. Jahr rabattiert 15,60 ct/kWh, Grundpreis 5,99 €/Monat.', url: 'https://www.verbund.at/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'energie_ag_bench', provider: 'Energie AG OÖ', tariff: 'Feel Good Smart (Basis)', energyCt: 18.60, discountCtYear1: 18.60, baseFeeMonth: 5.28, region: 'Alle', grids: ALL_GRIDS, badges: ['63,36 €/Jahr Grundpreis'], note: 'Tarif mit gestaffelten Konditionen (63,36 € Grundpreis/Jahr).', url: 'https://www.energieag.at', pdfOnly: false, verifiedOn: '24.12.2026' },
+        { id: 'myelectric_relax', provider: 'MyElectric', tariff: 'Strom Privat Relax', energyCt: 21.48, discountCtYear1: 21.48 * ((365 - 110) / 365), baseFeeMonth: 7.20, region: 'Alle', grids: ALL_GRIDS, badges: ['110 Gratis-Tage (1. J.)'], note: 'Hoher regulärer Dauerpreis; 110 Gratis-Tage wirken nur im 1. Jahr.', url: 'https://myelectric.at/de-at/strom/strom', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'ewerk_kindberg', provider: 'E-Werk Kindberg', tariff: 'MeinStrom 11/25 (ab 01.01.2027)', energyCt: 19.14, discountCtYear1: 19.14, baseFeeMonth: 6.00, region: 'Steiermark', grids: ['8650'], badges: ['Netz 8650', 'ab 01.01.2027'], note: 'Gültig ab 01.01.2027 (HT/NT 19,14 ct/kWh brutto, 6,00 €/Monat brutto, keine Mindestlaufzeit).', url: 'https://www.ewerk-kindberg.at', pdfOnly: false, verifiedOn: '24.12.2026' },
         { id: 'stadtwerke_kapfenberg', provider: 'Stadtwerke Kapfenberg', tariff: 'Strom-Energie Haushalt (ab 15.10.2026)', energyCt: 19.44, discountCtYear1: 19.44, baseFeeMonth: 5.30, region: 'Steiermark', grids: ['8605'], badges: ['Netz 8605', 'ab 15.10.2026'], note: 'Haushalt brutto lt. Preisblatt ab 15.10.2026 (19,44 ct/kWh, 5,30 €/Monat; exkl. Netz, Messung & Abgaben).', url: 'https://www.stadtwerke-kapfenberg.at', pdfOnly: false, verifiedOn: '24.12.2026' }
       ];
@@ -391,7 +395,7 @@
           entryFeeYear1: 30.00,
           baseFeeMonth: 0.00,
           region: 'Steiermark',
-          grids: ['ALL', 'AT_OTHER', '8054', '8051', '8650', '8605'],
+          grids: ALL_GRIDS,
           badges: ['Teildeckung', '30 € einmalig', '1,20 ct Service'],
           note: '9,00 ct/kWh Richtwert, 1,20 ct/kWh Servicekomponente, 30,00 € einmalige Einschreibgebühr (Jahr 1).',
           url: 'https://www.beg-steiermark.at',
@@ -406,7 +410,7 @@
           entryFeeYear1: 0.00,
           baseFeeMonth: 2.50,
           region: 'Steiermark',
-          grids: ['ALL', 'AT_OTHER', '8054', '8051', '8650', '8605'],
+          grids: ALL_GRIDS,
           badges: ['Community-Marktplatz', 'Reststrom nötig'],
           note: 'Variabler Community-Richtwert (~9,26 ct/kWh, 2,50 €/Monat).',
           url: 'https://www.e-steiermark.com',
@@ -421,7 +425,7 @@
           entryFeeYear1: 0.00,
           baseFeeMonth: 8.88,
           region: 'Steiermark',
-          grids: ['ALL', 'AT_OTHER', '8054', '8051'],
+          grids: ['ALL', 'AT_OTHER', '8054', '8051', 'STMK'],
           badges: ['12 Mon. Bindung', 'Grundpreis beachten'],
           note: 'Tarif für Teilnehmer:innen an Energiegemeinschaften.',
           url: 'https://www.aae.at',
@@ -453,7 +457,7 @@
       const plzInput = document.getElementById('plzInput');
       const plzResetBtn = document.getElementById('plzResetBtn');
       const profileChips = document.querySelectorAll('.chip-btn[data-profile]');
-      const regionButtons = document.querySelectorAll('.btn-region');
+      const regionSelect = document.getElementById('regionSelect');
       const gridBadge = document.getElementById('gridBadge');
       const summaryBadge = document.getElementById('summaryBadge');
       const benchmarkDiffText = document.getElementById('benchmarkDiffText');
@@ -500,8 +504,13 @@
       function getFilteredFix() {
         if (state.plzStatus === 'incomplete') return [];
         return FIX_TARIFFS.filter(function (t) {
-          if (state.region === 'Graz' && t.region !== 'Graz' && t.region !== 'Alle') return false;
-          if (state.region === 'Steiermark' && t.region === 'Graz') return false;
+          if (state.region !== 'Alle') {
+            if (state.region === 'Graz') {
+              if (t.region !== 'Graz' && t.region !== 'Alle') return false;
+            } else if (t.region !== state.region && t.region !== 'Alle') {
+              return false;
+            }
+          }
           if (state.plzStatus === 'empty') return true;
           return t.grids.includes('ALL') || t.grids.includes(state.gridCode);
         });
@@ -551,7 +560,7 @@
         if (list.length === 0) {
           fixGrid.innerHTML = '';
           fixEmptyBox.classList.remove('hidden');
-          fixEmptyBox.innerHTML = '<strong>Hinweis zur PLZ-Eingabe:</strong> Bitte eine vollständige 4-stellige österreichische PLZ eingeben (z. B. 8020, 8051, 8650, 8605) oder auf „Zurücksetzen“ klicken.';
+          fixEmptyBox.innerHTML = '<strong>Hinweis zur PLZ-Eingabe:</strong> Bitte eine vollständige 4-stellige österreichische PLZ eingeben (z. B. 8020, 1010, 4020) oder auf „Zurücksetzen“ klicken.';
           summaryBadge.textContent = 'Günstigster Fixtarif: –';
           benchmarkDiffText.textContent = 'Wartet auf vollständige 4-stellige PLZ.';
           renderSeasonSvg();
@@ -662,13 +671,9 @@
         updatePlzState('');
         renderFix(); renderEeg();
       });
-      regionButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          regionButtons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          state.region = btn.getAttribute('data-region');
-          renderFix();
-        });
+      regionSelect.addEventListener('change', function () {
+        state.region = regionSelect.value;
+        renderFix();
       });
       profileChips.forEach(function (btn) {
         btn.addEventListener('click', function () {
